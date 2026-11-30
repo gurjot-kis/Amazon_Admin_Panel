@@ -20,6 +20,8 @@ export const ROUTES = {
   editVariantOption: "/admin/variant-option/:id/edit",
 
   orders: "/admin/orders",
+  vendorOrders: "/admin/orders/vendor-wise/:vendorId",
+  vendorOrderDetails: "/admin/orders/vendor-wise/details/:vendorId/:orderId",
 
   users: "/admin/users",
   profile: "/admin/profile",

@@ -3,6 +3,7 @@ import {
   MapPin,
   Mail,
   Phone,
+  Timer,
   Store as StoreIcon,
   Plus,
   Pencil,
@@ -31,6 +32,7 @@ import { ConfirmationModal } from "../../../components/common/ConfirmationModal"
 import "../../../styles/store/VendorStoreList.css";
 
 const ASSET_URL = import.meta.env.VITE_API_ASSET_URL as string;
+const DEFAULT_DELIVERY_TIME = 30;
 
 const getInitials = (name: string) =>
   name
@@ -39,6 +41,15 @@ const getInitials = (name: string) =>
     .slice(0, 2)
     .join("")
     .toUpperCase();
+
+const formatDeliveryTime = (value?: number | string | null): string => {
+  const raw = typeof value === "string" ? value.trim() : value;
+  const parsed =
+    raw === "" || raw === null || raw === undefined ? NaN : Number(raw);
+  const mins =
+    Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_DELIVERY_TIME;
+  return `${mins} ${mins === 1 ? "min" : "mins"}`;
+};
 
 const VerificationBadge: React.FC<{ status: StoreVerificationStatus }> = ({
   status,
@@ -94,12 +105,14 @@ const StoreCard: React.FC<StoreCardProps> = ({
     address,
     city,
     state,
+    delivery_time,
     status,
     verification_status,
     is_default,
   } = store;
 
   const location = [city, state].filter(Boolean).join(", ") || address;
+  const deliveryLabel = formatDeliveryTime(delivery_time);
   const isActive = status === "active";
 
   return (
@@ -179,6 +192,16 @@ const StoreCard: React.FC<StoreCardProps> = ({
               <MapPin size={13} className="sc-detail-icon" />
               <span title={location || "Not configured"}>
                 {location || "—"}
+              </span>
+            </div>
+          </div>
+
+          <div className="sc-detail-cell">
+            <span className="sc-detail-label">Delivery Time</span>
+            <div className="sc-detail-value">
+              <Timer size={13} className="sc-detail-icon" />
+              <span title={`Estimated delivery: ${deliveryLabel}`}>
+                {deliveryLabel}
               </span>
             </div>
           </div>

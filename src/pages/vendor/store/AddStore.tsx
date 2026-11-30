@@ -30,6 +30,7 @@ const MAX_LOGO_MB = 2;
 const MAX_BANNER_MB = 4;
 const MAX_DESC_LENGTH = 500;
 const DEFAULT_COUNTRY_CODE = "+91";
+const DEFAULT_DELIVERY_TIME = "30";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^\+?[\d\s-]{7,16}$/;
@@ -50,6 +51,7 @@ interface CountryCodeItem {
 interface StoreFormState {
   store_name: string;
   store_description: string;
+  delivery_time: string;
   email: string;
   countryCode: string;
   phone: string;
@@ -72,6 +74,7 @@ const countryCodes = countryCodesRaw as CountryCodeItem[];
 const initialState: StoreFormState = {
   store_name: "",
   store_description: "",
+  delivery_time: DEFAULT_DELIVERY_TIME,
   email: "",
   countryCode: DEFAULT_COUNTRY_CODE,
   phone: "",
@@ -142,6 +145,17 @@ const validate = (f: StoreFormState): FormErrors => {
 
   if (f.store_description.length > MAX_DESC_LENGTH)
     errors.store_description = `Description can't exceed ${MAX_DESC_LENGTH} characters.`;
+
+  const deliveryStr = f.delivery_time.trim();
+  if (!deliveryStr) {
+    errors.delivery_time = "Delivery time is required.";
+  } else {
+    const mins = Number(deliveryStr);
+    if (!Number.isInteger(mins) || mins < 1 || mins > 1440) {
+      errors.delivery_time =
+        "Delivery time must be a whole number between 1 and 1440 minutes.";
+    }
+  }
 
   if (f.email.trim() && !EMAIL_REGEX.test(f.email.trim()))
     errors.email = "Enter a valid email address.";
@@ -392,10 +406,17 @@ const AddStore: React.FC = () => {
     const rawStoreCode =
       (store as { countryCode?: string; country_code?: string }).countryCode ??
       (store as { countryCode?: string; country_code?: string }).country_code;
+    const rawDeliveryTime = (
+      store as { delivery_time?: number | string | null }
+    ).delivery_time;
 
     setForm({
       store_name: store.store_name ?? "",
       store_description: store.store_description ?? "",
+      delivery_time:
+        rawDeliveryTime !== undefined && rawDeliveryTime !== null
+          ? String(rawDeliveryTime)
+          : DEFAULT_DELIVERY_TIME,
       email: store.email ?? "",
       countryCode: normalizeDialCode(rawStoreCode),
       phone: store.phone ?? "",
@@ -523,9 +544,11 @@ const AddStore: React.FC = () => {
 
   /* -------------------------------- Submit --------------------------------- */
   const buildPayload = (): CreateStorePayload => {
+    const deliveryMinutes = Number(form.delivery_time.trim());
     return {
       store_name: form.store_name.trim(),
       store_description: form.store_description.trim(),
+      delivery_time: deliveryMinutes,
       email: form.email.trim(),
       countryCode: normalizeDialCode(form.countryCode),
       phone: form.phone.trim(),
@@ -549,6 +572,7 @@ const AddStore: React.FC = () => {
     setTouched({
       store_name: true,
       store_description: true,
+      delivery_time: true,
       email: true,
       countryCode: true,
       phone: true,
@@ -654,6 +678,9 @@ const AddStore: React.FC = () => {
     placeholder?: string;
     type?: string;
     inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"];
+    min?: number;
+    max?: number;
+    step?: number;
     required?: boolean;
     hint?: string;
   }
@@ -665,6 +692,9 @@ const AddStore: React.FC = () => {
       placeholder,
       type = "text",
       inputMode,
+      min,
+      max,
+      step,
       required,
       hint,
     }: FieldOptions = {},
@@ -680,6 +710,9 @@ const AddStore: React.FC = () => {
           id={`st-${key}`}
           type={type}
           inputMode={inputMode}
+          min={min}
+          max={max}
+          step={step}
           className={`form-control cc-input ${err ? "is-invalid" : ""}`}
           placeholder={placeholder}
           value={form[key]}
@@ -704,6 +737,13 @@ const AddStore: React.FC = () => {
     .map((s) => s.trim())
     .filter(Boolean)
     .join(", ");
+
+  const previewDeliveryNum = Number(form.delivery_time.trim());
+  const hasValidPreviewDelivery =
+    form.delivery_time.trim() !== "" &&
+    Number.isInteger(previewDeliveryNum) &&
+    previewDeliveryNum >= 1 &&
+    previewDeliveryNum <= 1440;
 
   /* --------------------------------- Render -------------------------------- */
   return (
@@ -741,13 +781,26 @@ const AddStore: React.FC = () => {
                     <span className="cc-card-index">01</span>
                     <div>
                       <h2>Store details</h2>
-                      <p>The name and description customers see.</p>
+                      <p>
+                        The name, description, and delivery time customers see.
+                      </p>
                     </div>
                   </header>
 
                   {renderInput("store_name", "Store name", {
                     placeholder: "e.g. Fresh Basket Mohali",
                     required: true,
+                  })}
+
+                  {renderInput("delivery_time", "Delivery time (minutes)", {
+                    type: "number",
+                    inputMode: "numeric",
+                    min: 1,
+                    max: 1440,
+                    step: 1,
+                    placeholder: "30",
+                    required: true,
+                    hint: "Estimated delivery time in minutes (1–1440).",
                   })}
 
                   <div className="cc-field">
@@ -1111,6 +1164,12 @@ const AddStore: React.FC = () => {
                           </p>
                         )}
                         <div className="cc-tile-tags">
+                          {hasValidPreviewDelivery && (
+                            <span className="cc-tag">
+                              {previewDeliveryNum}{" "}
+                              {previewDeliveryNum === 1 ? "min" : "mins"}
+                            </span>
+                          )}
                           {form.is_default && (
                             <span className="cc-tag">Default</span>
                           )}

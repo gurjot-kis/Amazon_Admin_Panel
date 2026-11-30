@@ -47,6 +47,8 @@ import BannerList from "./pages/vendor/banner/BannerList";
 import CreateBanner from "./pages/vendor/banner/CreateBanner";
 import FaqList from "./pages/admin/faq/FaqList";
 import AdminOrderList from "./pages/admin/orders/OrderList";
+import VendorOrders from "./pages/admin/orders/VendorOrders";
+import VendorOrderDetails from "./pages/admin/orders/VendorOrderDetails";
 
 function App() {
   return (
@@ -162,7 +164,13 @@ function App() {
             />
 
             <Route path={ROUTES.faqlist} element={<FaqList />} />
+
             <Route path={ROUTES.orders} element={<AdminOrderList />} />
+            <Route path={ROUTES.vendorOrders} element={<VendorOrders />} />
+            <Route
+              path={ROUTES.vendorOrderDetails}
+              element={<VendorOrderDetails />}
+            />
 
             <Route path={ROUTES.support} element={<SupportPage />} />
           </Route>

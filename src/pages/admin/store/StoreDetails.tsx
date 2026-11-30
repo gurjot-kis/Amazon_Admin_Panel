@@ -23,6 +23,7 @@ import { useHeader } from "../../../layout/LayoutContext";
 import "../../../styles/store/storeDetail.css";
 
 const ASSET_URL = import.meta.env.VITE_API_ASSET_URL as string;
+const DEFAULT_DELIVERY_TIME = 30;
 
 const VERIFY_CONFIG: Record<
   StoreVerificationStatus,
@@ -205,6 +206,15 @@ function formatDateTime(iso?: string | null): string {
   });
 }
 
+function formatDeliveryTime(value?: number | string | null): string {
+  const raw = typeof value === "string" ? value.trim() : value;
+  const parsed =
+    raw === "" || raw === null || raw === undefined ? NaN : Number(raw);
+  const mins =
+    Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_DELIVERY_TIME;
+  return `${mins} ${mins === 1 ? "min" : "mins"}`;
+}
+
 export default function StoreDetails(): React.ReactElement {
   const { storeId } = useParams<{ storeId: string }>();
   const navigate = useNavigate();
@@ -294,6 +304,9 @@ export default function StoreDetails(): React.ReactElement {
   const location = [store.city, store.state, store.country]
     .filter(Boolean)
     .join(", ");
+  const deliveryTimeLabel = formatDeliveryTime(
+    (store as { delivery_time?: number | string | null }).delivery_time,
+  );
 
   return (
     <div className="storedetail-page">
@@ -443,6 +456,10 @@ export default function StoreDetails(): React.ReactElement {
             <LuBuilding2 size={15} /> Business Info
           </h2>
           <dl className="storedetail-dl">
+            <div className="storedetail-dl-row">
+              <dt>Delivery Time</dt>
+              <dd>{deliveryTimeLabel}</dd>
+            </div>
             <div className="storedetail-dl-row">
               <dt>GST Number</dt>
               <dd>

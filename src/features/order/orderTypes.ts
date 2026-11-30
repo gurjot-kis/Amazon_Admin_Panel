@@ -262,3 +262,29 @@ export interface GetAdminOrderCountResponse {
     pagination: OrderPagination;
   };
 }
+
+export interface AdminOrdersVendor {
+  _id: string;
+  name: string;
+  image: string;
+}
+
+export interface GetAdminVendorOrdersParams {
+  vendor_id: string;
+  page?: number;
+  limit?: number;
+  status?: OrderStatus;
+  search?: string;
+  store_id?: string;
+}
+
+export interface GetAdminVendorOrdersResponse {
+  success: boolean;
+  code: number;
+  message: string;
+  data: {
+    vendor: AdminOrdersVendor;
+    orders: Order[];
+    pagination: OrderPagination;
+  };
+}

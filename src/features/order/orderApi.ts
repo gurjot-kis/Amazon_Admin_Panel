@@ -2,6 +2,8 @@ import { baseApi } from "../../store/api/baseApi";
 import type {
   GetAdminOrderCountParams,
   GetAdminOrderCountResponse,
+  GetAdminVendorOrdersParams,
+  GetAdminVendorOrdersResponse,
   GetOrderByIdResponse,
   GetOrdersParams,
   GetOrdersResponse,
@@ -74,12 +76,50 @@ export const orderApi = baseApi.injectEndpoints({
       extraOptions: { requiresAuth: true },
       providesTags: ["Order"],
     }),
+
+    getAdminVendorOrders: builder.query<
+      GetAdminVendorOrdersResponse,
+      GetAdminVendorOrdersParams
+    >({
+      query: ({ vendor_id, page, limit, status, search, store_id }) => {
+        const params = new URLSearchParams();
+        if (page !== undefined) params.set("page", String(page));
+        if (limit !== undefined) params.set("limit", String(limit));
+        if (status) params.set("status", status);
+        if (search) params.set("search", search);
+        if (store_id) params.set("store_id", store_id);
+
+        const qs = params.toString();
+        return {
+          url: `/admin/order/vendor/${vendor_id}${qs ? `?${qs}` : ""}`,
+          method: "GET",
+        };
+      },
+      extraOptions: { requiresAuth: true },
+      providesTags: ["Order"],
+    }),
+
+    getAdminVendorOrderById: builder.query<
+      GetOrderByIdResponse,
+      { vendorId: string; orderId: string }
+    >({
+      query: ({ vendorId, orderId }) => ({
+        url: `/admin/order/vendor/${vendorId}/${orderId}`,
+        method: "GET",
+      }),
+      extraOptions: { requiresAuth: true },
+      providesTags: ["Order"],
+    }),
   }),
 });
 
 export const {
+  //  Vendor APIs
   useGetAllOrdersQuery,
   useGetOrderByIdQuery,
   useUpdateOrderStatusMutation,
+  // Admin Routes APIs
   useGetAdminOrderCountQuery,
+  useGetAdminVendorOrdersQuery,
+  useGetAdminVendorOrderByIdQuery,
 } = orderApi;

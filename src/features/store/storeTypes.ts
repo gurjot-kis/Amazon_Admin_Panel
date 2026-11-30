@@ -33,6 +33,7 @@ export interface Store {
   postal_code?: string;
 
   gst_number?: string;
+  delivery_time?: number | string;
 
   store_logo?: string;
   store_banner?: string;
@@ -127,6 +128,7 @@ export interface CreateStorePayload {
   city?: string;
   postal_code?: string;
   gst_number?: string;
+  delivery_time?: number | string;
   latitude?: number | string;
   longitude?: number | string;
   is_default?: boolean;

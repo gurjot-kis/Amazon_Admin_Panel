@@ -7,11 +7,16 @@ import type { DataTableColumn } from "../../../components/common/DataTable/DataT
 import { useHeader } from "../../../layout/LayoutContext";
 
 import "../../../styles/order/AdminOrderList.css";
+import { generatePath, useNavigate } from "react-router-dom";
+import { FiEye } from "react-icons/fi";
+import { ROUTES } from "../../../routes";
 
 const PAGE_LIMIT = 10;
 const ASSET_URL = (import.meta.env.VITE_API_ASSET_URL as string) || "";
 
 const AdminOrderList = () => {
+  const navigate = useNavigate();
+
   const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
@@ -171,6 +176,31 @@ const AdminOrderList = () => {
                 )
               : 0}
           </div>
+        </div>
+      ),
+    },
+    {
+      key: "actions",
+      header: "Actions",
+      headerClassName: "text-end",
+      cellClassName: "text-end",
+      render: (store) => (
+        <div className="ol-actions">
+          <button
+            type="button"
+            className="cl-icon-btn cl-icon-btn--info"
+            title="View vendor orders"
+            disabled={!store.vendor_id}
+            onClick={() =>
+              navigate(
+                generatePath(ROUTES.vendorOrders, {
+                  vendorId: store.vendor_id,
+                }),
+              )
+            }
+          >
+            <FiEye color="#2563EB" />
+          </button>
         </div>
       ),
     },
