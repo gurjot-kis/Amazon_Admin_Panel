@@ -96,9 +96,6 @@ const Pricing = () => {
             <Link to="/terms-and-conditions" className="em-pricing-link">
               Terms
             </Link>
-            <Link to="/login" className="em-pricing-btn-primary">
-              Sign In
-            </Link>
           </nav>
         </div>
       </header>

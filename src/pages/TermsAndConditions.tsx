@@ -38,9 +38,6 @@ const TermsAndConditions = () => {
             <Link to="/privacy-policy" className="em-terms-link">
               Privacy
             </Link>
-            <Link to="/login" className="em-terms-btn-primary">
-              Sign In
-            </Link>
           </nav>
         </div>
       </header>

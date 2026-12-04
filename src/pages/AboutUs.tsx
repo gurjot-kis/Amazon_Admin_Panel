@@ -38,9 +38,6 @@ const AboutUs = () => {
             <a href="#contact" className="em-about-link">
               Contact
             </a>
-            {/* <Link to="/login" className="em-about-btn-primary">
-              Sign In
-            </Link> */}
           </nav>
         </div>
       </header>

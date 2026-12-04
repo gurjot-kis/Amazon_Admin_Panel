@@ -38,9 +38,6 @@ const ContactUs = () => {
             <Link to="/privacy-policy" className="em-contact-link">
               Privacy
             </Link>
-            <Link to="/login" className="em-contact-btn-primary">
-              Sign In
-            </Link>
           </nav>
         </div>
       </header>

@@ -38,9 +38,6 @@ const RefundPolicy = () => {
             <Link to="/terms-and-conditions" className="em-refund-link">
               Terms
             </Link>
-            <Link to="/login" className="em-refund-btn-primary">
-              Sign In
-            </Link>
           </nav>
         </div>
       </header>
