@@ -1,0 +1,367 @@
+/* Scoped styles with em-contact- prefix */
+
+.em-contact-wrapper {
+  min-height: 100vh;
+  background-color: #f4f7fb;
+  color: #1e293b;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.em-contact-container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* Navbar */
+.em-contact-navbar {
+  background-color: #0b192c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.em-contact-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.em-contact-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.em-contact-logo-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: #0066ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.35);
+}
+
+.em-contact-brand-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.em-contact-brand-blue {
+  color: #3b82f6;
+}
+
+.em-contact-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.em-contact-link {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.925rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.em-contact-link:hover {
+  color: #ffffff;
+}
+
+.em-contact-btn-primary {
+  background-color: #0066ff;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 8px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.em-contact-btn-primary:hover {
+  background-color: #0052cc;
+  transform: translateY(-1px);
+}
+
+/* Hero Section */
+.em-contact-hero {
+  background: radial-gradient(
+    circle at 20% 20%,
+    #15325b 0%,
+    #0b192c 65%,
+    #071120 100%
+  );
+  color: #ffffff;
+  padding: 72px 0 108px;
+  text-align: center;
+}
+
+.em-contact-pill {
+  display: inline-block;
+  background-color: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #93c5fd;
+  font-size: 0.825rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.em-contact-hero-title {
+  font-size: 2.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 auto 16px;
+  max-width: 720px;
+  letter-spacing: -0.025em;
+}
+
+.em-contact-hero-subtitle {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* Main Content */
+.em-contact-main {
+  margin-top: -56px;
+  padding-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+}
+
+.em-contact-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 10px 30px rgba(11, 25, 44, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.em-contact-section-header {
+  max-width: 680px;
+  margin-bottom: 32px;
+}
+
+.em-contact-section-header h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 10px;
+}
+
+.em-contact-section-header p {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
+/* 3-Column Contact Channel Cards */
+.em-contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.em-contact-channel-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.em-contact-channel-box:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 6px 20px rgba(0, 102, 255, 0.06);
+}
+
+.em-contact-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: #e0edff;
+  color: #0066ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.em-contact-channel-box h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 10px;
+}
+
+.em-contact-channel-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #64748b;
+  margin: 0 0 16px;
+}
+
+.em-contact-channel-link {
+  margin-top: auto;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0066ff;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.em-contact-channel-link:hover {
+  text-decoration: underline;
+}
+
+.em-contact-address {
+  font-size: 0.93rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #1e293b;
+  margin: 0;
+}
+
+/* Metadata Bar */
+.em-contact-meta-card {
+  padding: 28px 36px;
+}
+
+.em-contact-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.em-contact-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background-color: #f8fafc;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.em-contact-meta-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.em-contact-meta-value {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.em-contact-meta-value a {
+  color: #0066ff;
+  text-decoration: none;
+}
+
+.em-contact-meta-value a:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+.em-contact-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 24px 0;
+}
+
+.em-contact-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.em-contact-copyright {
+  font-size: 0.88rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.em-contact-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.em-contact-footer-links a {
+  font-size: 0.88rem;
+  color: #475569;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.em-contact-footer-links a:hover {
+  color: #0066ff;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .em-contact-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .em-contact-meta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .em-contact-hero-title {
+    font-size: 2rem;
+  }
+
+  .em-contact-card {
+    padding: 24px;
+  }
+
+  .em-contact-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .em-contact-link {
+    display: none;
+  }
+}

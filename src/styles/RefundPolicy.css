@@ -1,0 +1,302 @@
+/* Scoped styles with em-refund- prefix */
+
+.em-refund-wrapper {
+  min-height: 100vh;
+  background-color: #f4f7fb;
+  color: #1e293b;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.em-refund-container {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+/* Navbar */
+.em-refund-navbar {
+  background-color: #0b192c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.em-refund-nav-inner {
+  max-width: 1120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.em-refund-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.em-refund-logo-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: #0066ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.35);
+}
+
+.em-refund-brand-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.em-refund-brand-blue {
+  color: #3b82f6;
+}
+
+.em-refund-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.em-refund-link {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.925rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.em-refund-link:hover {
+  color: #ffffff;
+}
+
+.em-refund-btn-primary {
+  background-color: #0066ff;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 8px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.em-refund-btn-primary:hover {
+  background-color: #0052cc;
+  transform: translateY(-1px);
+}
+
+/* Hero Section */
+.em-refund-hero {
+  background: radial-gradient(
+    circle at 20% 20%,
+    #15325b 0%,
+    #0b192c 65%,
+    #071120 100%
+  );
+  color: #ffffff;
+  padding: 68px 0 104px;
+  text-align: center;
+}
+
+.em-refund-pill {
+  display: inline-block;
+  background-color: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #93c5fd;
+  font-size: 0.825rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.em-refund-hero-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 auto 14px;
+  letter-spacing: -0.025em;
+}
+
+.em-refund-hero-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 660px;
+  margin: 0 auto 14px;
+}
+
+.em-refund-updated {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* Main Document Card */
+.em-refund-main {
+  margin-top: -54px;
+  padding-bottom: 64px;
+  flex: 1;
+}
+
+.em-refund-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 48px;
+  box-shadow: 0 10px 30px rgba(11, 25, 44, 0.06);
+  border: 1px solid #e2e8f0;
+}
+
+.em-refund-section {
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.em-refund-section:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.em-refund-section h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 12px;
+}
+
+.em-refund-section p {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: #475569;
+  margin: 0 0 12px;
+}
+
+.em-refund-section p:last-child {
+  margin-bottom: 0;
+}
+
+.em-refund-section ul {
+  margin: 10px 0 12px;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.em-refund-section li {
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: #475569;
+}
+
+.em-refund-section li strong,
+.em-refund-section p strong {
+  color: #0f172a;
+}
+
+.em-refund-section a {
+  color: #0066ff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.em-refund-section a:hover {
+  text-decoration: underline;
+}
+
+/* Contact Highlight Box at Bottom */
+.em-refund-contact-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px 28px;
+}
+
+.em-refund-contact-details {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.em-refund-contact-details p {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+/* Footer */
+.em-refund-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 24px 0;
+}
+
+.em-refund-footer-inner {
+  max-width: 1120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.em-refund-copyright {
+  font-size: 0.88rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.em-refund-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.em-refund-footer-links a {
+  font-size: 0.88rem;
+  color: #475569;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.em-refund-footer-links a:hover {
+  color: #0066ff;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .em-refund-hero-title {
+    font-size: 1.95rem;
+  }
+
+  .em-refund-card {
+    padding: 24px;
+  }
+
+  .em-refund-link {
+    display: none;
+  }
+}

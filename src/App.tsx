@@ -49,6 +49,12 @@ import FaqList from "./pages/admin/faq/FaqList";
 import AdminOrderList from "./pages/admin/orders/OrderList";
 import VendorOrders from "./pages/admin/orders/VendorOrders";
 import VendorOrderDetails from "./pages/admin/orders/VendorOrderDetails";
+import AboutUs from "./pages/AboutUs";
+import ContactUs from "./pages/ContactUse";
+import TermsAndConditions from "./pages/TermsAndConditions";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Pricing from "./pages/Pricing";
+import RefundPolicy from "./pages/RefundPolicy";
 
 function App() {
   return (
@@ -60,6 +66,16 @@ function App() {
         <Route path={ROUTES.forgotPassword} element={<ForgotPasswordPage />} />
         <Route path={ROUTES.verifyOtp} element={<VerifyOtpPage />} />
         <Route path={ROUTES.resetPassword} element={<ResetPasswordPage />} />
+        <Route path={ROUTES.aboutUs} element={<AboutUs />} />
+        <Route path={ROUTES.contactUs} element={<ContactUs />} />
+        <Route
+          path={ROUTES.TermsAndConditions}
+          element={<TermsAndConditions />}
+        />
+        <Route path={ROUTES.PrivacyPolicy} element={<PrivacyPolicy />} />
+        <Route path={ROUTES.pricing} element={<Pricing />} />
+        <Route path={ROUTES.refundPolicy} element={<RefundPolicy />} />
+
         <Route element={<VendorProtectedRoute />}>
           <Route element={<VendorLayout />}>
             <Route

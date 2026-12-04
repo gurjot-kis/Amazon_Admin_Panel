@@ -3,6 +3,13 @@ export const PUBLIC_ROUTES = {
   forgotPassword: "/forgot-password",
   verifyOtp: "/verify-otp",
   resetPassword: "/reset-password",
+
+  aboutUs: "/about-us",
+  contactUs: "/contact-us",
+  TermsAndConditions: "/terms-and-conditions",
+  PrivacyPolicy: "/privacy-policy",
+  pricing: "/pricing",
+  refundPolicy: "/refund-policy",
 } as const;
 
 export const ROUTES = {
