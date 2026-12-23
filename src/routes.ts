@@ -81,4 +81,7 @@ export const VENDOR_ROUTES = {
   banners: "/vendor/banners",
   addBanner: "/vendor/banners/add",
   editBanner: "/vendor/banners/:id/edit",
+
+  posProductListing: "/vendor/pos/products",
+  posCart: "/vendor/pos/cart",
 } as const;
