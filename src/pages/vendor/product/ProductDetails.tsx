@@ -689,11 +689,13 @@ const ProductDetails: React.FC = () => {
                 <span className="pro-detail-figure-main">
                   {formatCurrency(displaySellingPrice, product.currency)}
                 </span>
-                {displayMrp > displaySellingPrice && (
-                  <span className="pro-detail-figure-discount">
-                    -{calculateDiscount(displayMrp, displaySellingPrice)}%
-                  </span>
-                )}
+                {displayMrp !== undefined &&
+                  displaySellingPrice !== undefined &&
+                  displayMrp > displaySellingPrice && (
+                    <span className="pro-detail-figure-discount">
+                      -{calculateDiscount(displayMrp, displaySellingPrice)}%
+                    </span>
+                  )}
               </div>
               <span className="pro-detail-figure-mrp">
                 MRP: {formatCurrency(displayMrp, product.currency)}

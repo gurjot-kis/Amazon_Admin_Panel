@@ -49,6 +49,12 @@ const ORDER_STATUS_CONFIG: Record<
     dot: "#2563eb",
     icon: LuShoppingBag,
   },
+  pending: {
+    label: "Pending",
+    className: "od-status--amber",
+    dot: "#d97706",
+    icon: LuClock,
+  },
   confirmed: {
     label: "Confirmed",
     className: "od-status--indigo",
@@ -81,11 +87,27 @@ const ORDER_STATUS_CONFIG: Record<
   },
 };
 
-const STEPS: OrderStatus[] = [
+const PAYMENT_METHOD_LABELS: Record<string, string> = {
+  PAY_AT_STORE: "Pay at Store",
+};
+
+const formatPaymentMethod = (method?: string) => {
+  if (!method) return "—";
+  return PAYMENT_METHOD_LABELS[method] ?? method;
+};
+
+const DELIVERY_STEPS: OrderStatus[] = [
   "placed",
   "confirmed",
   "packed",
   "shipped",
+  "delivered",
+];
+
+const PICKUP_STEPS: OrderStatus[] = [
+  "pending",
+  "confirmed",
+  "packed",
   "delivered",
 ];
 
@@ -106,6 +128,20 @@ const formatDateTime = (iso?: string | null) => {
     minute: "2-digit",
   });
 };
+
+const formatPickupTime = (iso: string) =>
+  new Date(iso).toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+const formatPickupDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 
 const VendorOrderDetails: React.FC = () => {
   const { vendorId = "", orderId = "" } = useParams<{
@@ -156,6 +192,14 @@ const VendorOrderDetails: React.FC = () => {
     );
   }
 
+  const isPickup = order.order_type?.trim().toLowerCase() === "pickup";
+  const isCancelled = order.status === "cancelled";
+  const isPaid = order.paymentReceived === 1;
+  const isPayAtStore = order.paymentMethod === "PAY_AT_STORE";
+
+  const steps = isPickup ? PICKUP_STEPS : DELIVERY_STEPS;
+  const currentStepIdx = steps.indexOf(order.status);
+
   const statusCfg = ORDER_STATUS_CONFIG[order.status] || {
     label: order.status,
     className: "od-status--gray",
@@ -163,10 +207,6 @@ const VendorOrderDetails: React.FC = () => {
     icon: LuBox,
   };
   const StatusIcon = statusCfg.icon;
-
-  const currentStepIdx = STEPS.indexOf(order.status);
-  const isCancelled = order.status === "cancelled";
-  const isPaid = order.paymentReceived === 1;
 
   const breakdown = order.billBreakdown;
   const itemsSubtotal = breakdown?.items_total ?? order.grandTotal ?? 0;
@@ -181,12 +221,60 @@ const VendorOrderDetails: React.FC = () => {
         </button>
 
         <div className="od-header-actions">
+          <span
+            className={`od-type-badge ${isPickup ? "is-pickup" : "is-delivery"}`}
+          >
+            {isPickup ? <LuShoppingBag size={14} /> : <LuTruck size={14} />}
+            {isPickup ? "Pickup" : "Delivery"}
+          </span>
+
           <span className={`od-status-badge ${statusCfg.className}`}>
             <StatusIcon size={14} />
             <span>{statusCfg.label}</span>
           </span>
         </div>
       </div>
+
+      {/* ── Premium Customer Pickup Card ── */}
+      {isPickup && (
+        <div className="od-pickup-card">
+          <div className="od-pickup-left">
+            <div className="od-pickup-icon">
+              <LuShoppingBag size={22} />
+            </div>
+            <div className="od-pickup-info">
+              <div className="od-pickup-kicker">
+                <span className="od-pickup-dot" />
+                <span>Self-Pickup Scheduled</span>
+              </div>
+              <h3 className="od-pickup-heading">Customer Pickup Window</h3>
+              <p className="od-pickup-subtext">
+                {order.pickup_at
+                  ? "Scheduled time for the customer to collect this order from the store."
+                  : "Pickup time has not been specified by the customer."}
+              </p>
+            </div>
+          </div>
+
+          <div className="od-pickup-right">
+            <div className="od-pickup-slot">
+              <span className="od-pickup-slot-label">
+                <LuClock size={12} /> Pickup Time
+              </span>
+              <strong className="od-pickup-time">
+                {order.pickup_at
+                  ? formatPickupTime(order.pickup_at)
+                  : "Not Set"}
+              </strong>
+              {order.pickup_at && (
+                <span className="od-pickup-date">
+                  <LuCalendar size={12} /> {formatPickupDate(order.pickup_at)}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ── Progress Tracker ── */}
       <div className="od-card od-tracker-card">
@@ -209,7 +297,7 @@ const VendorOrderDetails: React.FC = () => {
           </div>
         ) : (
           <div className="od-stepper">
-            {STEPS.map((step, idx) => {
+            {steps.map((step, idx) => {
               const isCompleted = currentStepIdx >= idx;
               const isCurrent = currentStepIdx === idx;
               const StepIcon = ORDER_STATUS_CONFIG[step]?.icon || LuBox;
@@ -225,7 +313,7 @@ const VendorOrderDetails: React.FC = () => {
                   <span className="od-step-title">
                     {ORDER_STATUS_CONFIG[step]?.label ?? step}
                   </span>
-                  {idx < STEPS.length - 1 && <div className="od-step-bar" />}
+                  {idx < steps.length - 1 && <div className="od-step-bar" />}
                 </div>
               );
             })}
@@ -350,16 +438,18 @@ const VendorOrderDetails: React.FC = () => {
                 </div>
               )}
 
-              <div className="od-summary-row">
-                <span>Delivery Charge</span>
-                {breakdown?.delivery_waived ||
-                !breakdown?.delivery_charge ||
-                breakdown.delivery_charge === 0 ? (
-                  <span className="od-free-chip">Free</span>
-                ) : (
-                  <span>{fmt(breakdown.delivery_charge)}</span>
-                )}
-              </div>
+              {!isPickup && (
+                <div className="od-summary-row">
+                  <span>Delivery Charge</span>
+                  {breakdown?.delivery_waived ||
+                  !breakdown?.delivery_charge ||
+                  breakdown.delivery_charge === 0 ? (
+                    <span className="od-free-chip">Free</span>
+                  ) : (
+                    <span>{fmt(breakdown.delivery_charge)}</span>
+                  )}
+                </div>
+              )}
 
               <div className="od-summary-divider" />
               <div className="od-summary-row od-summary-total">
@@ -405,7 +495,9 @@ const VendorOrderDetails: React.FC = () => {
             <div className="od-card-header">
               <div className="od-card-title-group">
                 <LuMapPin size={16} />
-                <h3 className="od-card-title">Customer Destination</h3>
+                <h3 className="od-card-title">
+                  {isPickup ? "Customer Details" : "Customer Destination"}
+                </h3>
               </div>
             </div>
             <div className="od-address-body">
@@ -450,7 +542,9 @@ const VendorOrderDetails: React.FC = () => {
             <div className="od-payment-body">
               <div className="od-payment-row">
                 <span className="od-label">Payment Method</span>
-                <span className="od-method-tag">{order.paymentMethod}</span>
+                <span className="od-method-tag" title={order.paymentMethod}>
+                  {formatPaymentMethod(order.paymentMethod)}
+                </span>
               </div>
               <div className="od-payment-row">
                 <span className="od-label">Payment Status</span>
@@ -458,7 +552,11 @@ const VendorOrderDetails: React.FC = () => {
                   className={`od-payment-chip ${isPaid ? "is-paid" : "is-pending"}`}
                 >
                   <span className="od-dot" />
-                  {isPaid ? "Received / Settled" : "Pending Collection (COD)"}
+                  {isPaid
+                    ? "Received / Settled"
+                    : isPayAtStore
+                      ? "Pay at Store"
+                      : "Pending Collection (COD)"}
                 </span>
               </div>
               <div className="od-payment-row">

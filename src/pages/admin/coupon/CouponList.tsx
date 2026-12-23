@@ -180,7 +180,7 @@ const CouponList = () => {
             <span className="couponlist-avatar-wrap">
               {hasImage ? (
                 <img
-                  src={getImageUrl(coupon.user_details?.image)}
+                  src={getImageUrl(coupon.user_details?.image ?? undefined)}
                   alt={name}
                   className="couponlist-avatar-img"
                   onError={(e) => {
@@ -370,12 +370,14 @@ const CouponList = () => {
                 type="button"
                 className="couponlist-thumb-pill"
                 onClick={() =>
-                  setPreviewImage(getImageUrl(coupon.website_image))
+                  setPreviewImage(
+                    getImageUrl(coupon.website_image ?? undefined),
+                  )
                 }
                 title="Preview Website Banner"
               >
                 <img
-                  src={getImageUrl(coupon.website_image)}
+                  src={getImageUrl(coupon.website_image ?? undefined)}
                   alt="Web"
                   className="couponlist-thumb-img"
                   onError={(e) => {
@@ -392,12 +394,12 @@ const CouponList = () => {
                 type="button"
                 className="couponlist-thumb-pill"
                 onClick={() =>
-                  setPreviewImage(getImageUrl(coupon.mobile_image))
+                  setPreviewImage(getImageUrl(coupon.mobile_image ?? undefined))
                 }
                 title="Preview Mobile Banner"
               >
                 <img
-                  src={getImageUrl(coupon.mobile_image)}
+                  src={getImageUrl(coupon.mobile_image ?? undefined)}
                   alt="App"
                   className="couponlist-thumb-img"
                   onError={(e) => {

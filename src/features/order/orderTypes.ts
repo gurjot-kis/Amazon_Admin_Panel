@@ -282,6 +282,7 @@ export interface GetAdminVendorOrdersParams {
   status?: OrderStatus;
   search?: string;
   store_id?: string;
+  order_type? :string
 }
 
 export interface GetAdminVendorOrdersResponse {

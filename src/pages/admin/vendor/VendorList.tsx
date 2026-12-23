@@ -32,7 +32,7 @@ export default function VendorList(): React.ReactElement {
   const [page, setPage] = useState<number>(1);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [verifiedFilter, setVerifiedFilter] = useState<string>("all");
-  const [categoryFilter, setCategoryFilter] = useState<string>("");
+  const [categoryFilter] = useState<string>("");
   const [searchInput, setSearchInput] = useState<string>("");
   const [search, setSearch] = useState<string>("");
 

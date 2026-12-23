@@ -26,10 +26,13 @@ export const formatDuration = (minutes: number): string => {
 };
 
 export const priceRangeLabel = (product: Product): string => {
-  if (!product.variants?.length) return formatPrice(product.basePrice);
-  const prices = product.variants.map((v) => v.price);
-  const min = Math.min(...prices);
-  const max = Math.max(...prices);
-  if (min === max) return formatPrice(min);
-  return `${formatPrice(min)} – ${formatPrice(max)}`;
+  if (product.priceRange) {
+    const { min, max } = product.priceRange;
+    if (min === max) return formatPrice(min);
+    return `${formatPrice(min)} – ${formatPrice(max)}`;
+  }
+
+  const fallbackPrice =
+    product.sellingPrice ?? product.price ?? product.costPrice;
+  return fallbackPrice !== undefined ? formatPrice(fallbackPrice) : "—";
 };

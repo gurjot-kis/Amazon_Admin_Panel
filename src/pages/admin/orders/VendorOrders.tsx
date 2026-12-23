@@ -41,6 +41,12 @@ const ORDER_STATUS_CONFIG: Partial<Record<OrderStatus, StatusConfig>> = {
     dot: "#2563eb",
     icon: FiShoppingBag,
   },
+  pending: {
+    label: "Pending",
+    className: "ol-s--amber",
+    dot: "#d97706",
+    icon: FiShoppingBag,
+  },
   confirmed: {
     label: "Confirmed",
     className: "ol-s--indigo",
@@ -71,6 +77,15 @@ const ORDER_STATUS_CONFIG: Partial<Record<OrderStatus, StatusConfig>> = {
     dot: "#e11d48",
     icon: FiXCircle,
   },
+};
+
+const PAYMENT_METHOD_LABELS: Record<string, string> = {
+  PAY_AT_STORE: "Pay at Store",
+};
+
+const formatPaymentMethod = (method?: string) => {
+  if (!method) return "—";
+  return PAYMENT_METHOD_LABELS[method] ?? method;
 };
 
 const FALLBACK_CONFIG: StatusConfig = {
@@ -127,6 +142,7 @@ const VendorOrders: React.FC = () => {
   const [searchInput, setSearchInput] = useState<string>("");
   const [search, setSearch] = useState<string>("");
   const [statusFilter, setStatusFilter] = useState<OrderStatus | "all">("all");
+  const [typeFilter, setTypeFilter] = useState<string>("all");
 
   // Debounce search
   useEffect(() => {
@@ -145,6 +161,7 @@ const VendorOrders: React.FC = () => {
         limit: PAGE_LIMIT,
         search: search || undefined,
         status: statusFilter === "all" ? undefined : statusFilter,
+        order_type: typeFilter === "all" ? undefined : typeFilter,
       },
       { skip: !vendorId },
     );
@@ -226,23 +243,39 @@ const VendorOrders: React.FC = () => {
     {
       key: "customerName",
       header: "Customer",
-      render: (order) => (
-        <div className="ol-customer-cell">
-          <span className="ol-customer-name">{order.customerName || "—"}</span>
-          <div className="ol-customer-sub">
-            {order.phone && (
-              <span className="ol-sub-line">
-                <LuPhone size={12} /> {order.phone}
+      render: (order) => {
+        const orderType = order.order_type?.trim().toLowerCase();
+
+        return (
+          <div className="ol-customer-cell">
+            <span className="ol-customer-name">
+              {order.customerName || "—"}
+            </span>
+            <div className="ol-customer-sub">
+              {order.phone && (
+                <span className="ol-sub-line">
+                  <LuPhone size={12} /> {order.phone}
+                </span>
+              )}
+              {order.city && (
+                <span className="ol-sub-line">
+                  <LuMapPin size={12} /> {order.city}
+                </span>
+              )}
+            </div>
+
+            {orderType === "pickup" ? (
+              <span className="ol-type-badge ol-type-badge--pickup">
+                <FiShoppingBag size={11} /> Pickup
               </span>
-            )}
-            {order.city && (
-              <span className="ol-sub-line">
-                <LuMapPin size={12} /> {order.city}
+            ) : orderType === "delivery" ? (
+              <span className="ol-type-badge ol-type-badge--delivery">
+                <FiTruck size={11} /> Delivery
               </span>
-            )}
+            ) : null}
           </div>
-        </div>
-      ),
+        );
+      },
     },
     {
       key: "itemNames",
@@ -281,7 +314,16 @@ const VendorOrders: React.FC = () => {
         const isPaid = order.paymentReceived === 1;
         return (
           <div className="ol-pay-cell">
-            <span className="ol-pay-badge">{order.paymentMethod}</span>
+            <span
+              className={`ol-pay-badge ${
+                order.paymentMethod === "PAY_AT_STORE"
+                  ? "ol-pay-badge--label"
+                  : ""
+              }`}
+              title={order.paymentMethod}
+            >
+              {formatPaymentMethod(order.paymentMethod)}
+            </span>
             <span
               className={`ol-pay-status ${isPaid ? "is-paid" : "is-unpaid"}`}
             >
@@ -372,6 +414,18 @@ const VendorOrders: React.FC = () => {
                 label: getCfg(s).label,
                 badgeDot: getCfg(s).dot,
               })),
+            ],
+          },
+          {
+            value: typeFilter,
+            onChange: (v) => {
+              setTypeFilter(v);
+              setPage(1);
+            },
+            options: [
+              { value: "all", label: "All Types" },
+              { value: "delivery", label: "Delivery" },
+              { value: "pickup", label: "Pickup" },
             ],
           },
         ]}

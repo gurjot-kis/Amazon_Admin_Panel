@@ -303,7 +303,7 @@ const CreateCartSettings = () => {
           <div className="cs-section">
             <p className="cs-section-label">Charge Configuration</p>
             <div className="cs-grid-2">
-              {fieldMeta.map(({ key, label, hint }) => (
+              {fieldMeta.map(({ key, label }) => (
                 <div className="cs-field" key={key}>
                   <label className="cs-label" htmlFor={`cs-${key}`}>
                     {label}

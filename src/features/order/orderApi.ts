@@ -91,22 +91,26 @@ export const orderApi = baseApi.injectEndpoints({
       GetAdminVendorOrdersResponse,
       GetAdminVendorOrdersParams
     >({
-      query: ({ vendor_id, page, limit, status, search, store_id }) => {
-        const params = new URLSearchParams();
-        if (page !== undefined) params.set("page", String(page));
-        if (limit !== undefined) params.set("limit", String(limit));
-        if (status) params.set("status", status);
-        if (search) params.set("search", search);
-        if (store_id) params.set("store_id", store_id);
-
-        const qs = params.toString();
-        return {
-          url: `/admin/order/vendor/${vendor_id}${qs ? `?${qs}` : ""}`,
-          method: "GET",
-        };
-      },
+      query: ({
+        vendor_id,
+        store_id,
+        status,
+        order_type,
+        search,
+        page,
+        limit,
+      }) => ({
+        url: `/admin/order/vendor/${vendor_id}`,
+        params: {
+          ...(store_id ? { store_id } : {}),
+          ...(status ? { status } : {}),
+          ...(order_type && order_type !== "all" ? { order_type } : {}),
+          ...(search ? { search } : {}),
+          ...(page ? { page } : {}),
+          ...(limit ? { limit } : {}),
+        },
+      }),
       extraOptions: { requiresAuth: true },
-      providesTags: ["Order"],
     }),
 
     getAdminVendorOrderById: builder.query<
