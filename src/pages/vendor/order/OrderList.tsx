@@ -14,12 +14,14 @@ import { LuPhone, LuMapPin } from "react-icons/lu";
 
 import {
   useGetAllOrdersQuery,
+  useMarkOrderPaidMutation,
   useUpdateOrderStatusMutation,
 } from "../../../features/order/orderApi";
 import { useFetchVendorActiveStoresQuery } from "../../../features/store/storeApi";
 import type { Order, OrderStatus } from "../../../features/order/orderTypes";
 import { DataTable } from "../../../components/common/DataTable/DataTable";
 import type { DataTableColumn } from "../../../components/common/DataTable/DataTable.types";
+import { ConfirmationModal } from "../../../components/common/ConfirmationModal";
 import { useHeader } from "../../../layout/LayoutContext";
 import "../../../styles/order/OrderList.css";
 
@@ -38,12 +40,22 @@ type StatusConfig = {
   icon: React.FC<{ size?: number }>;
 };
 
+const PAYMENT_METHOD_LABELS: Record<string, string> = {
+  PAY_AT_STORE: "Pay at Store",
+};
+
 // Statuses a vendor can see (payment_pending orders are never returned).
 const ORDER_STATUS_CONFIG: Partial<Record<OrderStatus, StatusConfig>> = {
   placed: {
     label: "Placed",
     className: "ol-s--blue",
     dot: "#2563eb",
+    icon: FiShoppingBag,
+  },
+  pending: {
+    label: "Pending",
+    className: "ol-s--amber",
+    dot: "#d97706",
     icon: FiShoppingBag,
   },
   confirmed: {
@@ -264,6 +276,10 @@ const OrderList: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<OrderStatus | "all">("all");
   const [storeFilter, setStoreFilter] = useState<string>("all");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [typeFilter, setTypeFilter] = useState("all");
+  const [pendingCancelOrderId, setPendingCancelOrderId] = useState<
+    string | null
+  >(null);
 
   useEffect(() => {
     setHeaderConfig({
@@ -291,27 +307,36 @@ const OrderList: React.FC = () => {
       search: search || undefined,
       status: statusFilter === "all" ? undefined : statusFilter,
       store_id: storeFilter === "all" ? undefined : storeFilter,
+      order_type: typeFilter === "all" ? undefined : typeFilter,
     });
 
+  const [markOrderPaid] = useMarkOrderPaidMutation();
   const [updateOrderStatus] = useUpdateOrderStatusMutation();
 
   const orders = data?.data ?? [];
   const pagination = data?.pagination;
 
-  const handleStatusUpdate = async (orderId: string, status: OrderStatus) => {
-    if (status === "cancelled") {
-      const ok = window.confirm(
-        "Cancel this order? Stock will be restored and any payment refunded. This cannot be undone.",
-      );
-      if (!ok) return;
-    }
+  const executeStatusUpdate = async (orderId: string, status: OrderStatus) => {
+    const targetOrder = orders.find((o) => o._id === orderId);
+    const needsStorePayment =
+      status === "delivered" &&
+      targetOrder?.paymentMethod === "PAY_AT_STORE" &&
+      targetOrder?.paymentReceived !== 1;
 
     setUpdatingId(orderId);
     try {
+      if (needsStorePayment) {
+        await markOrderPaid(orderId).unwrap();
+      }
       await updateOrderStatus({ orderId, status }).unwrap();
       toast.success("Order status updated", {
-        description: `Order marked as ${getCfg(status).label}.`,
+        description: needsStorePayment
+          ? "Payment marked as paid and order marked as Delivered."
+          : `Order marked as ${getCfg(status).label}.`,
       });
+      if (status === "cancelled") {
+        setPendingCancelOrderId(null);
+      }
     } catch (err: any) {
       toast.error("Failed to update status", {
         description: err?.data?.message || "Something went wrong.",
@@ -319,6 +344,19 @@ const OrderList: React.FC = () => {
     } finally {
       setUpdatingId(null);
     }
+  };
+
+  const handleStatusUpdate = async (orderId: string, status: OrderStatus) => {
+    if (status === "cancelled") {
+      setPendingCancelOrderId(orderId);
+      return;
+    }
+    await executeStatusUpdate(orderId, status);
+  };
+
+  const formatPaymentMethod = (method?: string) => {
+    if (!method) return "—";
+    return PAYMENT_METHOD_LABELS[method] ?? method;
   };
 
   const columns: DataTableColumn<Order>[] = [
@@ -387,23 +425,39 @@ const OrderList: React.FC = () => {
     {
       key: "customerName",
       header: "Customer",
-      render: (order) => (
-        <div className="ol-customer-cell">
-          <span className="ol-customer-name">{order.customerName || "—"}</span>
-          <div className="ol-customer-sub">
-            {order.phone && (
-              <span className="ol-sub-line">
-                <LuPhone size={12} /> {order.phone}
+      render: (order) => {
+        const orderType = order.order_type?.trim().toLowerCase();
+
+        return (
+          <div className="ol-customer-cell">
+            <span className="ol-customer-name">
+              {order.customerName || "—"}
+            </span>
+            <div className="ol-customer-sub">
+              {order.phone && (
+                <span className="ol-sub-line">
+                  <LuPhone size={12} /> {order.phone}
+                </span>
+              )}
+              {order.city && (
+                <span className="ol-sub-line">
+                  <LuMapPin size={12} /> {order.city}
+                </span>
+              )}
+            </div>
+
+            {orderType === "pickup" ? (
+              <span className="ol-type-badge ol-type-badge--pickup">
+                <FiShoppingBag size={11} /> Pickup
               </span>
-            )}
-            {order.city && (
-              <span className="ol-sub-line">
-                <LuMapPin size={12} /> {order.city}
+            ) : orderType === "delivery" ? (
+              <span className="ol-type-badge ol-type-badge--delivery">
+                <FiTruck size={11} /> Delivery
               </span>
-            )}
+            ) : null}
           </div>
-        </div>
-      ),
+        );
+      },
     },
     {
       key: "itemNames",
@@ -442,7 +496,9 @@ const OrderList: React.FC = () => {
         const isPaid = order.paymentReceived === 1;
         return (
           <div className="ol-pay-cell">
-            <span className="ol-pay-badge">{order.paymentMethod}</span>
+            <span className="ol-pay-badge" title={order.paymentMethod}>
+              {formatPaymentMethod(order.paymentMethod)}
+            </span>
             <span
               className={`ol-pay-status ${isPaid ? "is-paid" : "is-unpaid"}`}
             >
@@ -532,6 +588,18 @@ const OrderList: React.FC = () => {
               })),
             ],
           },
+          {
+            value: typeFilter,
+            onChange: (v) => {
+              setTypeFilter(v);
+              setPage(1);
+            },
+            options: [
+              { value: "all", label: "All Types" },
+              { value: "delivery", label: "Delivery" },
+              { value: "pickup", label: "Pickup" },
+            ],
+          },
         ]}
         isLoading={isLoading}
         isFetching={isFetching}
@@ -547,6 +615,25 @@ const OrderList: React.FC = () => {
         }
         pagination={pagination}
         onPageChange={setPage}
+      />
+
+      <ConfirmationModal
+        isOpen={Boolean(pendingCancelOrderId)}
+        onClose={() => setPendingCancelOrderId(null)}
+        onConfirm={() => {
+          if (pendingCancelOrderId) {
+            executeStatusUpdate(pendingCancelOrderId, "cancelled");
+          }
+        }}
+        title="Cancel this order?"
+        message="Stock will be restored and any payment refunded. This cannot be undone."
+        confirmText="Yes, Cancel Order"
+        loadingText="Cancelling..."
+        cancelText="Keep Order"
+        isLoading={Boolean(
+          pendingCancelOrderId && updatingId === pendingCancelOrderId,
+        )}
+        variant="danger"
       />
     </div>
   );

@@ -14,13 +14,14 @@ import type {
 export const orderApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getAllOrders: builder.query<GetOrdersResponse, GetOrdersParams>({
-      query: ({ page, limit, status, search, store_id }) => {
+      query: ({ page, limit, status, search, store_id, order_type }) => {
         const params = new URLSearchParams();
         if (page !== undefined) params.set("page", String(page));
         if (limit !== undefined) params.set("limit", String(limit));
         if (status) params.set("status", status);
         if (search) params.set("search", search);
         if (store_id) params.set("store_id", store_id);
+        if (order_type) params.set("order_type", order_type);
 
         const qs = params.toString();
         return {
@@ -49,6 +50,15 @@ export const orderApi = baseApi.injectEndpoints({
         url: `/vendor/orders/${orderId}/status`,
         method: "PATCH",
         body: { status },
+      }),
+      extraOptions: { requiresAuth: true },
+      invalidatesTags: ["Order"],
+    }),
+
+    markOrderPaid: builder.mutation<unknown, string>({
+      query: (orderId) => ({
+        url: `/vendor/orders/${orderId}/mark-paid`,
+        method: "PATCH",
       }),
       extraOptions: { requiresAuth: true },
       invalidatesTags: ["Order"],
@@ -118,6 +128,7 @@ export const {
   useGetAllOrdersQuery,
   useGetOrderByIdQuery,
   useUpdateOrderStatusMutation,
+  useMarkOrderPaidMutation,
   // Admin Routes APIs
   useGetAdminOrderCountQuery,
   useGetAdminVendorOrdersQuery,

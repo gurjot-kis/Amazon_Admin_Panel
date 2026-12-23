@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import {
@@ -15,13 +15,14 @@ import {
   LuPackage,
 } from "react-icons/lu";
 import { FiCheckCircle, FiXCircle } from "react-icons/fi";
-
 import {
   useGetOrderByIdQuery,
+  useMarkOrderPaidMutation,
   useUpdateOrderStatusMutation,
 } from "../../../features/order/orderApi";
 import type { OrderStatus } from "../../../features/order/orderTypes";
 import { useHeader } from "../../../layout/LayoutContext";
+import { ConfirmationModal } from "../../../components/common/ConfirmationModal";
 import "../../../styles/order/OrderDetails.css";
 
 const ASSET_URL = import.meta.env.VITE_API_ASSET_URL as string;
@@ -51,6 +52,12 @@ const ORDER_STATUS_CONFIG: Record<
     className: "od-status--blue",
     dot: "#2563eb",
     icon: LuShoppingBag,
+  },
+  pending: {
+    label: "Pending",
+    className: "od-status--amber",
+    dot: "#d97706",
+    icon: LuClock,
   },
   confirmed: {
     label: "Confirmed",
@@ -84,11 +91,18 @@ const ORDER_STATUS_CONFIG: Record<
   },
 };
 
-const STEPS: OrderStatus[] = [
+const DELIVERY_STEPS: OrderStatus[] = [
   "placed",
   "confirmed",
   "packed",
   "shipped",
+  "delivered",
+];
+
+const PICKUP_STEPS: OrderStatus[] = [
+  "pending",
+  "confirmed",
+  "packed",
   "delivered",
 ];
 
@@ -110,10 +124,26 @@ const formatDateTime = (iso?: string | null) => {
   });
 };
 
+const formatPickupTime = (iso: string) =>
+  new Date(iso).toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+const formatPickupDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
 const OrderDetails: React.FC = () => {
   const { orderId } = useParams<{ orderId: string }>();
   const navigate = useNavigate();
   const { setHeaderConfig } = useHeader();
+
+  const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
 
   const { data, isLoading, isError, error } = useGetOrderByIdQuery(
     orderId ?? "",
@@ -122,6 +152,7 @@ const OrderDetails: React.FC = () => {
 
   const [updateOrderStatus, { isLoading: isUpdating }] =
     useUpdateOrderStatusMutation();
+  const [markOrderPaid, { isLoading: isMarking }] = useMarkOrderPaidMutation();
 
   const order = data?.data;
 
@@ -135,25 +166,38 @@ const OrderDetails: React.FC = () => {
     });
   }, [setHeaderConfig, order]);
 
+  const isPickup = order?.order_type?.trim().toLowerCase() === "pickup";
+  const isCancelled = order?.status === "cancelled";
+  const isPaid = order?.paymentReceived === 1;
+  const isPayAtStore = order?.paymentMethod === "PAY_AT_STORE";
+  const needsPayment = Boolean(isPayAtStore && !isPaid);
+
   const handleStatusChange = async (nextStatus: OrderStatus) => {
     if (!orderId) return;
-    if (nextStatus === "cancelled") {
-      const confirmed = window.confirm(
-        "Cancel this order? This will release reserved inventory and refund any received payments.",
-      );
-      if (!confirmed) return;
-    }
 
     try {
+      if (nextStatus === "delivered" && needsPayment) {
+        await markOrderPaid(orderId).unwrap();
+      }
       await updateOrderStatus({ orderId, status: nextStatus }).unwrap();
       toast.success("Order status updated", {
-        description: `Order is now marked as ${ORDER_STATUS_CONFIG[nextStatus]?.label ?? nextStatus}.`,
+        description:
+          nextStatus === "delivered" && needsPayment
+            ? "Payment marked as paid and order marked as Delivered."
+            : `Order is now marked as ${ORDER_STATUS_CONFIG[nextStatus]?.label ?? nextStatus}.`,
       });
+      if (nextStatus === "cancelled") {
+        setIsCancelModalOpen(false);
+      }
     } catch (err: any) {
       toast.error("Failed to update status", {
         description: err?.data?.message || "Could not complete operation.",
       });
     }
+  };
+
+  const handleConfirmCancel = async () => {
+    await handleStatusChange("cancelled");
   };
 
   if (isLoading) {
@@ -182,6 +226,12 @@ const OrderDetails: React.FC = () => {
     );
   }
 
+  const canShowDelivered =
+    order.status === "shipped" || (isPickup && order.status === "packed");
+
+  const steps = isPickup ? PICKUP_STEPS : DELIVERY_STEPS;
+  const currentStepIdx = steps.indexOf(order.status);
+
   const statusCfg = ORDER_STATUS_CONFIG[order.status] || {
     label: order.status,
     className: "od-status--gray",
@@ -189,10 +239,6 @@ const OrderDetails: React.FC = () => {
     icon: LuBox,
   };
   const StatusIcon = statusCfg.icon;
-
-  const currentStepIdx = STEPS.indexOf(order.status);
-  const isCancelled = order.status === "cancelled";
-  const isPaid = order.paymentReceived === 1;
 
   const breakdown = order.billBreakdown;
   const itemsSubtotal = breakdown?.items_total ?? order.grandTotal ?? 0;
@@ -211,19 +257,27 @@ const OrderDetails: React.FC = () => {
         </button>
 
         <div className="od-header-actions">
+          <span
+            className={`od-type-badge ${isPickup ? "is-pickup" : "is-delivery"}`}
+          >
+            {isPickup ? <LuShoppingBag size={14} /> : <LuTruck size={14} />}
+            {isPickup ? "Pickup" : "Delivery"}
+          </span>
+
           <span className={`od-status-badge ${statusCfg.className}`}>
             <StatusIcon size={14} />
             <span>{statusCfg.label}</span>
           </span>
 
-          {order.status === "placed" && (
+          {(order.status === "placed" || order.status === "pending") && (
             <button
               type="button"
               className="od-action-btn od-action-btn--primary"
-              disabled={isUpdating}
+              disabled={isUpdating || isMarking}
               onClick={() => handleStatusChange("confirmed")}
             >
-              Confirm Order
+              <FiCheckCircle size={15} />
+              <span>Confirm Order</span>
             </button>
           )}
 
@@ -231,32 +285,35 @@ const OrderDetails: React.FC = () => {
             <button
               type="button"
               className="od-action-btn od-action-btn--primary"
-              disabled={isUpdating}
+              disabled={isUpdating || isMarking}
               onClick={() => handleStatusChange("packed")}
             >
-              Mark Packed
+              <LuPackage size={15} />
+              <span>Mark Packed</span>
             </button>
           )}
 
-          {order.status === "packed" && (
+          {!isPickup && order.status === "packed" && (
             <button
               type="button"
               className="od-action-btn od-action-btn--primary"
-              disabled={isUpdating}
+              disabled={isUpdating || isMarking}
               onClick={() => handleStatusChange("shipped")}
             >
-              Ship Order
+              <LuTruck size={15} />
+              <span>Ship Order</span>
             </button>
           )}
 
-          {order.status === "shipped" && (
+          {canShowDelivered && (
             <button
               type="button"
               className="od-action-btn od-action-btn--success"
-              disabled={isUpdating}
+              disabled={isUpdating || isMarking}
               onClick={() => handleStatusChange("delivered")}
             >
-              Mark Delivered
+              <FiCheckCircle size={15} />
+              <span>{isMarking ? "Marking Paid..." : "Mark Delivered"}</span>
             </button>
           )}
 
@@ -264,14 +321,56 @@ const OrderDetails: React.FC = () => {
             <button
               type="button"
               className="od-action-btn od-action-btn--danger"
-              disabled={isUpdating}
-              onClick={() => handleStatusChange("cancelled")}
+              disabled={isUpdating || isMarking}
+              onClick={() => setIsCancelModalOpen(true)}
             >
-              Cancel
+              <FiXCircle size={15} />
+              <span>Cancel</span>
             </button>
           )}
         </div>
       </div>
+
+      {/* ── Premium Customer Pickup Card ── */}
+      {isPickup && (
+        <div className="od-pickup-card">
+          <div className="od-pickup-left">
+            <div className="od-pickup-icon">
+              <LuShoppingBag size={22} />
+            </div>
+            <div className="od-pickup-info">
+              <div className="od-pickup-kicker">
+                <span className="od-pickup-dot" />
+                <span>Self-Pickup Scheduled</span>
+              </div>
+              <h3 className="od-pickup-heading">Customer Pickup Window</h3>
+              <p className="od-pickup-subtext">
+                {order.pickup_at
+                  ? "Prepare the order neatly before the scheduled pickup slot."
+                  : "Pickup time has not been specified by the customer."}
+              </p>
+            </div>
+          </div>
+
+          <div className="od-pickup-right">
+            <div className="od-pickup-slot">
+              <span className="od-pickup-slot-label">
+                <LuClock size={12} /> Pickup Time
+              </span>
+              <strong className="od-pickup-time">
+                {order.pickup_at
+                  ? formatPickupTime(order.pickup_at)
+                  : "Not Set"}
+              </strong>
+              {order.pickup_at && (
+                <span className="od-pickup-date">
+                  <LuCalendar size={12} /> {formatPickupDate(order.pickup_at)}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ── Progress Pipeline Tracker ── */}
       <div className="od-card od-tracker-card">
@@ -294,7 +393,7 @@ const OrderDetails: React.FC = () => {
           </div>
         ) : (
           <div className="od-stepper">
-            {STEPS.map((step, idx) => {
+            {steps.map((step, idx) => {
               const isCompleted = currentStepIdx >= idx;
               const isCurrent = currentStepIdx === idx;
               const StepIcon = ORDER_STATUS_CONFIG[step]?.icon || LuBox;
@@ -310,7 +409,7 @@ const OrderDetails: React.FC = () => {
                   <span className="od-step-title">
                     {ORDER_STATUS_CONFIG[step]?.label ?? step}
                   </span>
-                  {idx < STEPS.length - 1 && <div className="od-step-bar" />}
+                  {idx < steps.length - 1 && <div className="od-step-bar" />}
                 </div>
               );
             })}
@@ -435,16 +534,16 @@ const OrderDetails: React.FC = () => {
                 </div>
               )}
 
-              <div className="od-summary-row">
-                <span>Delivery Charge</span>
-                {breakdown?.delivery_waived ||
-                !breakdown?.delivery_charge ||
-                breakdown.delivery_charge === 0 ? (
-                  <span className="od-free-chip">Free</span>
-                ) : (
-                  <span>{fmt(breakdown.delivery_charge)}</span>
-                )}
-              </div>
+              {!isPickup && (
+                <div className="od-summary-row">
+                  <span>Delivery Charge</span>
+                  {breakdown?.delivery_waived || !breakdown?.delivery_charge ? (
+                    <span className="od-free-chip">Free</span>
+                  ) : (
+                    <span>{fmt(breakdown.delivery_charge)}</span>
+                  )}
+                </div>
+              )}
 
               <div className="od-summary-divider" />
               <div className="od-summary-row od-summary-total">
@@ -492,7 +591,9 @@ const OrderDetails: React.FC = () => {
             <div className="od-card-header">
               <div className="od-card-title-group">
                 <LuMapPin size={16} />
-                <h3 className="od-card-title">Customer Destination</h3>
+                <h3 className="od-card-title">
+                  {isPickup ? "Customer Details" : "Customer Destination"}
+                </h3>
               </div>
             </div>
             <div className="od-address-body">
@@ -546,7 +647,11 @@ const OrderDetails: React.FC = () => {
                   className={`od-payment-chip ${isPaid ? "is-paid" : "is-pending"}`}
                 >
                   <span className="od-dot" />
-                  {isPaid ? "Received / Settled" : "Pending Collection (COD)"}
+                  {isPaid
+                    ? "Received / Settled"
+                    : isPayAtStore
+                      ? "Pay at Store"
+                      : "Pending"}
                 </span>
               </div>
               <div className="od-payment-row">
@@ -559,6 +664,20 @@ const OrderDetails: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* ── Cancel Confirmation Modal ── */}
+      <ConfirmationModal
+        isOpen={isCancelModalOpen}
+        onClose={() => setIsCancelModalOpen(false)}
+        onConfirm={handleConfirmCancel}
+        title="Cancel this order?"
+        message="This will release reserved inventory and refund any received payments. This cannot be undone."
+        confirmText="Yes, Cancel Order"
+        cancelText="Keep Order"
+        loadingText="Cancelling..."
+        isLoading={isUpdating}
+        variant="danger"
+      />
     </div>
   );
 };

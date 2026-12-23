@@ -57,13 +57,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
   padding: 8px 16px;
   border-radius: 8px;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.od-action-btn svg {
+  flex-shrink: 0;
 }
 
 .od-action-btn--primary {
@@ -73,8 +79,9 @@
   box-shadow: 0 2px 6px rgba(27, 58, 92, 0.2);
 }
 
-.od-action-btn--primary:hover {
+.od-action-btn--primary:hover:not(:disabled) {
   background: #244b75;
+  transform: translateY(-1px);
 }
 
 .od-action-btn--success {
@@ -84,8 +91,9 @@
   box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
 }
 
-.od-action-btn--success:hover {
+.od-action-btn--success:hover:not(:disabled) {
   background: #15803d;
+  transform: translateY(-1px);
 }
 
 .od-action-btn--danger {
@@ -94,9 +102,148 @@
   border-color: #fecdd3;
 }
 
-.od-action-btn--danger:hover {
+.od-action-btn--danger:hover:not(:disabled) {
   background: #fff1f2;
   border-color: #fda4af;
+}
+
+.od-action-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Blurred disabled state for Mark Delivered until paid */
+.od-action-btn--locked:disabled {
+  opacity: 0.55;
+  filter: blur(0.6px) grayscale(0.35);
+  background: #94a3b8;
+  border-color: #64748b;
+  color: #f8fafc;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ── Premium Customer Pickup Card ── */
+.od-pickup-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8faff 55%, #f5f3ff 100%);
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #6366f1;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 24px -12px rgba(79, 70, 229, 0.16);
+  flex-wrap: wrap;
+}
+
+.od-pickup-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.od-pickup-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1b3a5c 0%, #4f46e5 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.45);
+}
+
+.od-pickup-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.od-pickup-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4f46e5;
+}
+
+.od-pickup-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
+
+.od-pickup-heading {
+  font-size: 1rem;
+  font-weight: 750;
+  color: #0f172a;
+  margin: 0;
+}
+
+.od-pickup-subtext {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.od-pickup-right {
+  display: flex;
+  align-items: center;
+}
+
+.od-pickup-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e0e7ff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  min-width: 195px;
+}
+
+.od-pickup-slot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.od-pickup-time {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #1b3a5c;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.od-pickup-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #4f46e5;
 }
 
 /* ── Card Shell ── */
@@ -661,6 +808,28 @@
   border-color: #cbd5e1;
 }
 
+/* ── Type Badge ── */
+.od-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.od-type-badge.is-pickup {
+  background: #faf5ff;
+  color: #7e22ce;
+  border-color: #e9d5ff;
+}
+.od-type-badge.is-delivery {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
 /* ── Loading and Error States ── */
 .od-state {
   display: flex;
@@ -702,6 +871,17 @@
 @media (max-width: 640px) {
   .od-page {
     padding: 16px;
+  }
+
+  .od-pickup-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .od-pickup-right,
+  .od-pickup-slot {
+    width: 100%;
+    align-items: flex-start;
   }
 
   .od-stepper {

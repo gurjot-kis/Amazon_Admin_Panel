@@ -1,5 +1,6 @@
 export type OrderStatus =
   | "payment_pending"
+  | "pending"
   | "placed"
   | "confirmed"
   | "packed"
@@ -7,7 +8,7 @@ export type OrderStatus =
   | "delivered"
   | "cancelled";
 
-export type PaymentMethod = "COD" | "ONLINE" | "WALLET";
+export type PaymentMethod = "COD" | "ONLINE" | "WALLET" | "PAY_AT_STORE";
 
 export type PaymentStatus = "pending" | "paid" | "failed" | "refunded";
 
@@ -37,6 +38,8 @@ export interface Order {
   previewImage: string | null;
   moreItems: number;
   nextStatuses: OrderStatus[];
+  order_type: string;
+  pickup_at: string;
 }
 
 // Pagination
@@ -56,6 +59,7 @@ export interface GetOrdersParams {
   status?: OrderStatus;
   search?: string;
   store_id?: string;
+  order_type?: string;
 }
 
 export interface GetAdminOrderCountParams {
@@ -232,6 +236,8 @@ export interface OrderDetails {
   createdAt: string;
   updatedAt: string;
   store: OrderStore;
+  order_type: string;
+  pickup_at: string;
 }
 
 export interface GetOrderByIdResponse {

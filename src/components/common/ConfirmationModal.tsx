@@ -10,6 +10,7 @@ interface ConfirmationModalProps {
   title?: string;
   message?: React.ReactNode;
   confirmText?: string;
+  loadingText?: string;
   cancelText?: string;
   isLoading?: boolean;
   variant?: "danger" | "warning" | "primary";
@@ -22,6 +23,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
   title = "Are you sure?",
   message = "This action cannot be undone.",
   confirmText = "yes, Delete",
+  loadingText = "Deleting...",
   cancelText = "Cancel",
   isLoading = false,
   variant = "danger",
@@ -83,7 +85,7 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
           >
             {isLoading ? (
               <span className="pm-loader">
-                <span className="pm-spinner" /> Deleting...
+                <span className="pm-spinner" /> {loadingText}{" "}
               </span>
             ) : (
               confirmText
