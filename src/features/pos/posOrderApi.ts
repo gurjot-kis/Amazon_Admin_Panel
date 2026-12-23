@@ -14,7 +14,7 @@ export const posOrderApi = baseApi.injectEndpoints({
           body,
         }),
         extraOptions: { requiresAuth: true },
-        invalidatesTags: ["PosCart", "Order"],
+        invalidatesTags: ["PosCart", "Order", "PosCustomer"],
       },
     ),
   }),

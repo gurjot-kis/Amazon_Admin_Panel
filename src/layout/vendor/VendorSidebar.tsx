@@ -13,6 +13,7 @@ import {
   LuShoppingCart,
   LuList,
   LuShoppingBag,
+  LuUsers,
 } from "react-icons/lu";
 
 import { getStoredUser, clearAuthSession } from "../../utils/auth";
@@ -122,6 +123,13 @@ const NAV_ITEMS: NavItem[] = [
         path: VENDOR_ROUTES.posCart,
         activePaths: [VENDOR_ROUTES.posCart],
         icon: <LuShoppingBag size={18} />,
+      },
+      {
+        id: "pos-customers",
+        label: "Customer list",
+        path: VENDOR_ROUTES.posCustomers,
+        activePaths: [VENDOR_ROUTES.posCustomers, "/vendor/pos/customers/"],
+        icon: <LuUsers size={18} />,
       },
     ],
   },

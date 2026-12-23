@@ -38,6 +38,17 @@ export interface PosAddCartItemPayload {
   productId: string;
   variantId: string | null;
   quantity?: number;
+  user_id?: string;
+}
+
+export interface PosCartQueryArg {
+  store_id: string;
+  user_id?: string;
+}
+
+export interface PosClearCartPayload {
+  store_id: string;
+  user_id?: string;
 }
 
 export interface PosAddCartItemResult {

@@ -17,6 +17,7 @@ import {
 } from "../../../features/pos/posCartApi";
 import { usePlacePosOrderMutation } from "../../../features/pos/posOrderApi";
 import type { PosCartItem } from "../../../features/pos/posCartTypes";
+import type { PosCustomer } from "../../../features/pos/posCustomerTypes";
 import type {
   Product,
   ProductVariant,
@@ -76,6 +77,7 @@ const CartPage = () => {
   );
   const [isClearModalOpen, setIsClearModalOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isPartialPlacing, setIsPartialPlacing] = useState(false);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
@@ -110,7 +112,8 @@ const CartPage = () => {
   const cart = data?.data;
   const items = cart?.items ?? [];
   const selectedStore = stores.find((store) => store._id === storeId);
-  const isBusy = Boolean(updatingKey) || isClearing || isPlacingOrder;
+  const isBusy =
+    Boolean(updatingKey) || isClearing || isPlacingOrder || isPartialPlacing;
   const products = productsData?.data ?? [];
   const pagination = productsData?.pagination;
 
@@ -241,6 +244,50 @@ const CartPage = () => {
       return;
     }
     void placeOrder(formatPickupAt(pickupDate));
+  };
+
+  const handlePartialOrder = async (
+    customer: PosCustomer,
+    paidAmount: number,
+  ) => {
+    if (!storeId || isBusy || items.length === 0) return;
+    setIsPartialPlacing(true);
+    try {
+      await clearPosCart({
+        store_id: storeId,
+        user_id: customer._id,
+      }).unwrap();
+
+      for (const item of items) {
+        await addPosCartItem({
+          store_id: storeId,
+          user_id: customer._id,
+          productId: String(item.productId),
+          variantId: item.variantId,
+          quantity: item.quantity,
+        }).unwrap();
+      }
+
+      const response = await placePosOrder({
+        store_id: storeId,
+        paymentMethod: "COD",
+        paid_amount: String(paidAmount),
+        user_id: customer._id,
+        coupon_code: "",
+      }).unwrap();
+
+      await clearPosCart(storeId).unwrap();
+      setIsCheckoutOpen(false);
+      toast.success(response.message || "Order placed successfully", {
+        description: customer.name,
+      });
+    } catch (err) {
+      toast.error("Could not place order", {
+        description: getErrorMessage(err, "Please try again."),
+      });
+    } finally {
+      setIsPartialPlacing(false);
+    }
   };
 
   const handleClearCart = async () => {
@@ -597,12 +644,17 @@ const CartPage = () => {
 
       {isCheckoutOpen && (
         <PosCheckoutModal
-          isPlacing={isPlacingOrder}
+          storeId={storeId}
+          orderTotal={cart?.grandTotal ?? cart?.subtotal ?? 0}
+          isPlacing={isPlacingOrder || isPartialPlacing}
           onClose={() => {
-            if (!isPlacingOrder) setIsCheckoutOpen(false);
+            if (!isPlacingOrder && !isPartialPlacing) setIsCheckoutOpen(false);
           }}
           onCash={handleCashOrder}
           onPickup={handlePickupOrder}
+          onPartial={(customer, paidAmount) => {
+            void handlePartialOrder(customer, paidAmount);
+          }}
         />
       )}
 

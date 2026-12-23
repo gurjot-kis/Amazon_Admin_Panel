@@ -84,4 +84,6 @@ export const VENDOR_ROUTES = {
 
   posProductListing: "/vendor/pos/products",
   posCart: "/vendor/pos/cart",
+  posCustomers: "/vendor/pos/customers",
+  posCustomerOrders: "/vendor/pos/customers/:customerId/orders",
 } as const;

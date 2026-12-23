@@ -4,18 +4,33 @@ import type {
   PosAddCartItemResult,
   PosCart,
   PosCartApiResponse,
+  PosCartQueryArg,
+  PosClearCartPayload,
   PosClearCartResult,
   PosRemoveCartItemPayload,
   PosRemoveCartItemResult,
 } from "./posCartTypes";
 
+const cartQuery = ({ store_id, user_id }: PosCartQueryArg) => {
+  const params = new URLSearchParams();
+  params.set("store_id", store_id);
+  if (user_id) params.set("user_id", user_id);
+  return params.toString();
+};
+
 export const posCartApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getPosCart: builder.query<PosCartApiResponse<PosCart>, string>({
-      query: (storeId) => ({
-        url: `/pos/cart?store_id=${encodeURIComponent(storeId)}`,
-        method: "GET",
-      }),
+    getPosCart: builder.query<
+      PosCartApiResponse<PosCart>,
+      string | PosCartQueryArg
+    >({
+      query: (arg) => {
+        const payload = typeof arg === "string" ? { store_id: arg } : arg;
+        return {
+          url: `/pos/cart?${cartQuery(payload)}`,
+          method: "GET",
+        };
+      },
       extraOptions: { requiresAuth: true },
       providesTags: ["PosCart"],
     }),
@@ -24,14 +39,15 @@ export const posCartApi = baseApi.injectEndpoints({
       PosCartApiResponse<PosAddCartItemResult>,
       PosAddCartItemPayload
     >({
-      query: ({ store_id, productId, variantId, quantity = 1 }) => ({
-        url: `/pos/cart/items?store_id=${encodeURIComponent(store_id)}`,
+      query: ({ store_id, productId, variantId, quantity = 1, user_id }) => ({
+        url: `/pos/cart/items?${cartQuery({ store_id, user_id })}`,
         method: "POST",
         body: {
           store_id,
           productId,
           variantId,
           quantity,
+          ...(user_id ? { user_id } : {}),
         },
       }),
       extraOptions: { requiresAuth: true },
@@ -73,17 +89,24 @@ export const posCartApi = baseApi.injectEndpoints({
       invalidatesTags: ["PosCart"],
     }),
 
-    clearPosCart: builder.mutation<PosCartApiResponse<PosClearCartResult>, string>(
-      {
-        query: (storeId) => ({
-          url: `/pos/cart?store_id=${encodeURIComponent(storeId)}`,
+    clearPosCart: builder.mutation<
+      PosCartApiResponse<PosClearCartResult>,
+      string | PosClearCartPayload
+    >({
+      query: (arg) => {
+        const payload = typeof arg === "string" ? { store_id: arg } : arg;
+        return {
+          url: `/pos/cart?${cartQuery(payload)}`,
           method: "DELETE",
-          body: { store_id: storeId },
-        }),
-        extraOptions: { requiresAuth: true },
-        invalidatesTags: ["PosCart"],
+          body: {
+            store_id: payload.store_id,
+            ...(payload.user_id ? { user_id: payload.user_id } : {}),
+          },
+        };
       },
-    ),
+      extraOptions: { requiresAuth: true },
+      invalidatesTags: ["PosCart"],
+    }),
   }),
 });
 

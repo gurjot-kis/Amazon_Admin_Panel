@@ -1,20 +1,28 @@
 import { useMemo, useState } from "react";
-import { toDateTimeLocalValue } from "./posHelpers";
+import type { PosCustomer } from "../../../features/pos/posCustomerTypes";
+import PosCustomerSearchDropdown from "./PosCustomerSearchDropdown";
+import { formatPosPrice, toDateTimeLocalValue } from "./posHelpers";
 
 interface PosCheckoutModalProps {
+  storeId: string;
+  orderTotal: number;
   isPlacing: boolean;
   onClose: () => void;
   onCash: () => void;
   onPickup: (pickupLocalValue: string) => void;
+  onPartial: (customer: PosCustomer, paidAmount: number) => void;
 }
 
 const PosCheckoutModal = ({
+  storeId,
+  orderTotal,
   isPlacing,
   onClose,
   onCash,
   onPickup,
+  onPartial,
 }: PosCheckoutModalProps) => {
-  const [step, setStep] = useState<"options" | "pickup">("options");
+  const [step, setStep] = useState<"options" | "pickup" | "partial">("options");
   const defaultPickup = useMemo(() => {
     const next = new Date(Date.now() + 30 * 60 * 1000);
     next.setSeconds(0, 0);
@@ -30,6 +38,32 @@ const PosCheckoutModal = ({
     return toDateTimeLocalValue(next);
   }, []);
   const [pickupAt, setPickupAt] = useState(defaultPickup);
+  const [customer, setCustomer] = useState<PosCustomer | null>(null);
+  const [paidAmountInput, setPaidAmountInput] = useState("");
+  const [partialError, setPartialError] = useState("");
+
+  const paidAmount = Number(paidAmountInput);
+  const pendingAmount =
+    Number.isFinite(paidAmount) && paidAmount >= 0
+      ? Math.max(0, Math.round((orderTotal - paidAmount) * 100) / 100)
+      : orderTotal;
+
+  const submitPartial = () => {
+    if (!customer) {
+      setPartialError("Select a customer.");
+      return;
+    }
+    if (!paidAmountInput.trim() || !Number.isFinite(paidAmount) || paidAmount < 0) {
+      setPartialError("Paid amount must be 0 or more.");
+      return;
+    }
+    if (paidAmount > orderTotal) {
+      setPartialError("Paid amount cannot be more than the order total.");
+      return;
+    }
+    setPartialError("");
+    onPartial(customer, paidAmount);
+  };
 
   return (
     <div
@@ -40,7 +74,7 @@ const PosCheckoutModal = ({
       role="presentation"
     >
       <div
-        className="pos-modal pos-checkout-modal"
+        className={`pos-modal pos-checkout-modal ${step === "partial" ? "pos-checkout-modal--partial" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="pos-checkout-title"
@@ -48,7 +82,11 @@ const PosCheckoutModal = ({
       >
         <div className="pos-modal-header">
           <h2 id="pos-checkout-title">
-            {step === "pickup" ? "Pickup" : "Select Option"}
+            {step === "pickup"
+              ? "Pickup"
+              : step === "partial"
+                ? "Partial payment"
+                : "Select Option"}
           </h2>
           <button
             type="button"
@@ -86,8 +124,16 @@ const PosCheckoutModal = ({
             >
               Online
             </button>
+            <button
+              type="button"
+              className="pos-checkout-option pos-checkout-option--partial"
+              onClick={() => setStep("partial")}
+              disabled={isPlacing}
+            >
+              Partial payment
+            </button>
           </div>
-        ) : (
+        ) : step === "pickup" ? (
           <form
             className="pos-checkout-pickup"
             onSubmit={(event) => {
@@ -123,6 +169,71 @@ const PosCheckoutModal = ({
                 type="submit"
                 className="pos-checkout-place"
                 disabled={isPlacing || !pickupAt}
+              >
+                {isPlacing ? "Placing order…" : "Place order"}
+              </button>
+            </div>
+          </form>
+        ) : (
+          <form
+            className="pos-checkout-pickup"
+            noValidate
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (isPlacing) return;
+              submitPartial();
+            }}
+          >
+            <label className="pos-checkout-label">Customer</label>
+            <PosCustomerSearchDropdown
+              storeId={storeId}
+              value={customer}
+              disabled={isPlacing}
+              onChange={(next) => {
+                setCustomer(next);
+                setPartialError("");
+              }}
+            />
+
+            <label className="pos-checkout-label" htmlFor="pos-paid-amount">
+              Amount paid (Cash)
+            </label>
+            <input
+              id="pos-paid-amount"
+              className="pos-checkout-input"
+              type="number"
+              min="0"
+              step="0.01"
+              inputMode="decimal"
+              value={paidAmountInput}
+              onChange={(event) => {
+                setPaidAmountInput(event.target.value);
+                setPartialError("");
+              }}
+              placeholder="20"
+              disabled={isPlacing}
+            />
+            <p className="pos-checkout-partial-summary">
+              Order total {formatPosPrice(orderTotal)} · Pending{" "}
+              {formatPosPrice(pendingAmount)}
+            </p>
+            {partialError ? (
+              <p className="pos-checkout-error">{partialError}</p>
+            ) : null}
+
+            <div className="pos-checkout-actions">
+              <button
+                type="button"
+                className="pos-checkout-back"
+                onClick={() => setStep("options")}
+                disabled={isPlacing}
+              >
+                Back
+              </button>
+              <button
+                type="submit"
+                className="pos-checkout-place"
+                disabled={isPlacing}
               >
                 {isPlacing ? "Placing order…" : "Place order"}
               </button>

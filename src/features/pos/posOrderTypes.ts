@@ -1,8 +1,11 @@
 export interface PosPlaceOrderPayload {
   store_id: string;
   paymentMethod: "COD";
-  orderType: "pickup";
-  pickupAt: string;
+  orderType?: "pickup";
+  pickupAt?: string;
+  user_id?: string;
+  paid_amount?: string | number;
+  coupon_code?: string;
 }
 
 export interface PosPlaceOrderResult {

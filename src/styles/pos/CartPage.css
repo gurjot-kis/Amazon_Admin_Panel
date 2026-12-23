@@ -249,6 +249,12 @@
 
 .pos-checkout-modal {
   width: min(380px, 100%);
+  max-height: none;
+  overflow: visible;
+}
+
+.pos-checkout-modal--partial {
+  width: min(440px, 100%);
 }
 
 .pos-checkout-options {
@@ -285,6 +291,38 @@
 .pos-checkout-option--online {
   background: #e2e8f0;
   color: #334155;
+}
+
+.pos-checkout-option--partial {
+  background: #0f766e;
+  color: #fff;
+}
+
+.pos-customer-dd {
+  width: 100%;
+}
+
+.pos-customer-dd .pos-cat-dd-panel {
+  z-index: 30;
+}
+
+.pos-customer-dd-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.pos-checkout-partial-summary {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.pos-checkout-error {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #b91c1c;
 }
 
 .pos-checkout-pickup {
