@@ -214,8 +214,10 @@ const PosCheckoutModal = ({
               disabled={isPlacing}
             />
             <p className="pos-checkout-partial-summary">
-              Order total {formatPosPrice(orderTotal)} · Pending{" "}
-              {formatPosPrice(pendingAmount)}
+              Order total: {formatPosPrice(orderTotal)}
+            </p>
+            <p className="pos-checkout-partial-summary">
+              Pending: {formatPosPrice(pendingAmount)}
             </p>
             {partialError ? (
               <p className="pos-checkout-error">{partialError}</p>

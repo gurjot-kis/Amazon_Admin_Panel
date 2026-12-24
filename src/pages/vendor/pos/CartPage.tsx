@@ -215,7 +215,11 @@ const CartPage = () => {
     }
   };
 
-  const placeOrder = async (pickupAt: string) => {
+  const placeOrder = async (
+    pickupAt: string,
+    statusType?: string,
+    paidAmount?: string,
+  ) => {
     if (!storeId || isBusy) return;
     try {
       const response = await placePosOrder({
@@ -223,6 +227,8 @@ const CartPage = () => {
         paymentMethod: "COD",
         orderType: "pickup",
         pickupAt,
+        ...(statusType ? { statusType } : {}),
+        ...(paidAmount != null ? { paid_amount: paidAmount } : {}),
       }).unwrap();
       setIsCheckoutOpen(false);
       toast.success(response.message || "Order placed successfully");
@@ -234,7 +240,11 @@ const CartPage = () => {
   };
 
   const handleCashOrder = () => {
-    void placeOrder(formatPickupAt(new Date(Date.now() + 60 * 1000)));
+    void placeOrder(
+      formatPickupAt(new Date(Date.now() + 60 * 1000)),
+      "1",
+      String(cart?.subtotal ?? 0),
+    );
   };
 
   const handlePickupOrder = (pickupLocalValue: string) => {
@@ -274,6 +284,9 @@ const CartPage = () => {
         paid_amount: String(paidAmount),
         user_id: customer._id,
         coupon_code: "",
+        orderType: "pickup",
+        pickupAt: formatPickupAt(new Date(Date.now() + 60 * 1000)),
+        statusType: "1",
       }).unwrap();
 
       await clearPosCart(storeId).unwrap();
@@ -645,7 +658,7 @@ const CartPage = () => {
       {isCheckoutOpen && (
         <PosCheckoutModal
           storeId={storeId}
-          orderTotal={cart?.grandTotal ?? cart?.subtotal ?? 0}
+          orderTotal={cart?.subtotal ?? 0}
           isPlacing={isPlacingOrder || isPartialPlacing}
           onClose={() => {
             if (!isPlacingOrder && !isPartialPlacing) setIsCheckoutOpen(false);

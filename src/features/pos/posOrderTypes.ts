@@ -6,6 +6,7 @@ export interface PosPlaceOrderPayload {
   user_id?: string;
   paid_amount?: string | number;
   coupon_code?: string;
+  statusType?: string;
 }
 
 export interface PosPlaceOrderResult {
