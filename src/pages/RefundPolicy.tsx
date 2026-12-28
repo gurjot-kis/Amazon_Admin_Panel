@@ -8,8 +8,8 @@ const RefundPolicy = () => {
       <header className="em-refund-navbar">
         <div className="em-refund-container em-refund-nav-inner">
           <Link to="/about-us" className="em-refund-brand">
-            <div className="em-refund-logo-badge">
-              <svg
+            {/* <div className="em-refund-logo-badge"> */}
+              {/* <svg
                 width="20"
                 height="20"
                 viewBox="0 0 24 24"
@@ -21,10 +21,10 @@ const RefundPolicy = () => {
               >
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <polyline points="9 12 11 14 15 10" />
-              </svg>
-            </div>
+              </svg> */}
+            {/* </div> */}
             <span className="em-refund-brand-name">
-              <span className="em-refund-brand-blue">Ever</span>Mart
+              <span className="em-refund-brand-blue">Speedyy</span>
             </span>
           </Link>
 
@@ -54,7 +54,7 @@ const RefundPolicy = () => {
           <p className="em-refund-hero-subtitle">
             Transparent guidelines on subscription cancellations, refund
             eligibility, duplicate payment resolution, and settlement timelines
-            for EverMart operated by Krishna Innovative Software Pvt. Ltd.
+            for Speedyy operated by Krishna Innovative Software Pvt. Ltd.
           </p>
           <p className="em-refund-updated">Last Updated: December 2026</p>
         </div>
@@ -67,14 +67,14 @@ const RefundPolicy = () => {
             <h2>1. Overview</h2>
             <p>
               This Cancellation &amp; Refund Policy applies to all subscription
-              plans purchased for <strong>EverMart</strong>, a store
+              plans purchased for <strong>Speedyy</strong>, a store
               digitalization and management platform owned and operated by{" "}
               <strong>Krishna Innovative Software Pvt. Ltd.</strong>{" "}
               (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or
               &ldquo;our&rdquo;).
             </p>
             <p>
-              Because EverMart provides immediate digital access to Admin and
+              Because Speedyy provides immediate digital access to Admin and
               Vendor dashboards, store setup tools, and cloud hosting upon
               subscription activation, all billing and refund requests are
               handled in accordance with the terms below.

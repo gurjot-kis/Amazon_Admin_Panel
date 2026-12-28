@@ -8,8 +8,8 @@ const AboutUs = () => {
       <header className="em-about-navbar">
         <div className="em-about-container em-about-nav-inner">
           <div className="em-about-brand">
-            <div className="em-about-logo-badge">
-              <svg
+            {/* <div className="em-about-logo-badge"> */}
+              {/* <svg
                 width="20"
                 height="20"
                 viewBox="0 0 24 24"
@@ -21,10 +21,10 @@ const AboutUs = () => {
               >
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <polyline points="9 12 11 14 15 10" />
-              </svg>
-            </div>
+              </svg> */}
+            {/* </div> */}
             <span className="em-about-brand-name">
-              <span className="em-about-brand-blue">Ever</span>Mart
+              <span className="em-about-brand-blue">Speedyy</span>
             </span>
           </div>
 
@@ -52,7 +52,7 @@ const AboutUs = () => {
             Empowering Offline Stores to Scale Online
           </h1>
           <p className="em-about-hero-subtitle">
-            EverMart is a subscription-based e-commerce store management
+            Speedyy is a subscription-based e-commerce store management
             platform designed to help brick-and-mortar businesses transition
             seamlessly into digital commerce with dedicated Admin and Vendor
             dashboards.

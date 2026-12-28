@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "../styles/PrivacyPolicy.css";
+// import speedyLogo from "../assets/speedy_logo.png";
 
 const PrivacyPolicy = () => {
   return (
@@ -8,8 +9,8 @@ const PrivacyPolicy = () => {
       <header className="em-privacy-navbar">
         <div className="em-privacy-container em-privacy-nav-inner">
           <Link to="/about-us" className="em-privacy-brand">
-            <div className="em-privacy-logo-badge">
-              <svg
+            {/* <div className="em-privacy-logo-badge"> */}
+              {/* <svg
                 width="20"
                 height="20"
                 viewBox="0 0 24 24"
@@ -21,10 +22,15 @@ const PrivacyPolicy = () => {
               >
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <polyline points="9 12 11 14 15 10" />
-              </svg>
-            </div>
+              </svg> */}
+                {/* <img
+                    src={speedyLogo}
+                    alt="Speedyy Logo"
+                    className="em-privacy-logo"
+                  /> */}
+            {/* </div> */}
             <span className="em-privacy-brand-name">
-              <span className="em-privacy-brand-blue">Ever</span>Mart
+              <span className="em-privacy-brand-blue">Speedyy</span>
             </span>
           </Link>
 
@@ -52,7 +58,7 @@ const PrivacyPolicy = () => {
           <p className="em-privacy-hero-subtitle">
             This Privacy Policy explains how Krishna Innovative Software Pvt.
             Ltd. collects, uses, stores, and protects information on the
-            EverMart store management platform.
+            Speedyy store management platform.
           </p>
           <p className="em-privacy-updated">Last Updated: December 2026</p>
         </div>
@@ -66,7 +72,7 @@ const PrivacyPolicy = () => {
             <p>
               <strong>Krishna Innovative Software Pvt. Ltd.</strong>{" "}
               (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or
-              &ldquo;our&rdquo;) operates <strong>EverMart</strong>, a
+              &ldquo;our&rdquo;) operates <strong>Speedyy</strong>, a
               subscription-based e-commerce store management platform enabling
               merchants to digitalize their offline stores with dedicated Admin
               and Vendor dashboards.
@@ -83,7 +89,7 @@ const PrivacyPolicy = () => {
           <section className="em-privacy-section">
             <h2>2. Information We Collect</h2>
             <p>
-              Depending on your role and interaction with EverMart, we may
+              Depending on your role and interaction with Speedyy, we may
               collect the following categories of information:
             </p>
             <ul>
@@ -190,7 +196,7 @@ const PrivacyPolicy = () => {
           <section className="em-privacy-section">
             <h2>6. Cookies &amp; Local Storage</h2>
             <p>
-              EverMart uses essential browser cookies, session storage, or local
+              Speedyy uses essential browser cookies, session storage, or local
               storage to keep authenticated sessions active, remember interface
               preferences, and ensure smooth navigation across public and
               dashboard routes. Disabling essential storage may affect login or
@@ -222,7 +228,7 @@ const PrivacyPolicy = () => {
             <h2>9. Contact &amp; Grievance Redressal</h2>
             <p>
               For privacy inquiries, data requests, or grievances related to
-              EverMart, please contact:
+              Speedyy, please contact:
             </p>
             <div className="em-privacy-contact-details">
               <p>

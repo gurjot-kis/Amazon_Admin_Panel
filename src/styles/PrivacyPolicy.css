@@ -300,3 +300,22 @@
     display: none;
   }
 }
+
+
+
+
+
+
+
+.em-privacy-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.em-privacy-logo {
+  width: 180px;
+  height: 60px;
+  object-fit: contain;
+  display: block;
+}

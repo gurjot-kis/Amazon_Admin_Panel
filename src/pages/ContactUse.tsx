@@ -8,8 +8,8 @@ const ContactUs = () => {
       <header className="em-contact-navbar">
         <div className="em-contact-container em-contact-nav-inner">
           <Link to="/about-us" className="em-contact-brand">
-            <div className="em-contact-logo-badge">
-              <svg
+            {/* <div className="em-contact-logo-badge"> */}
+              {/* <svg
                 width="20"
                 height="20"
                 viewBox="0 0 24 24"
@@ -21,10 +21,10 @@ const ContactUs = () => {
               >
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <polyline points="9 12 11 14 15 10" />
-              </svg>
-            </div>
+              </svg> */}
+            {/* </div> */}
             <span className="em-contact-brand-name">
-              <span className="em-contact-brand-blue">Ever</span>Mart
+              <span className="em-contact-brand-blue">Speedyy</span>
             </span>
           </Link>
 
@@ -65,7 +65,7 @@ const ContactUs = () => {
           <div className="em-contact-section-header">
             <h2>Official Support &amp; Business Channels</h2>
             <p>
-              EverMart is owned and operated by{" "}
+              Speedyy is owned and operated by{" "}
               <strong>Krishna Innovative Software Pvt. Ltd.</strong> Our support
               team assists merchants and vendors Monday through Saturday, 10:00
               AM – 6:30 PM IST.
@@ -166,7 +166,7 @@ const ContactUs = () => {
             <div className="em-contact-meta-item">
               <span className="em-contact-meta-label">Platform Name</span>
               <span className="em-contact-meta-value">
-                EverMart (E-Commerce Store Management SaaS)
+                Speedyy (E-Commerce Store Management SaaS)
               </span>
             </div>
 
