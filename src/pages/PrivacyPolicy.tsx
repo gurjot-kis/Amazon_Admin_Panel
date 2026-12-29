@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
+import speedyyLogo from "../assets/speedyy_logo.svg";
 import "../styles/PrivacyPolicy.css";
-// import speedyLogo from "../assets/speedy_logo.png";
 
 const PrivacyPolicy = () => {
   return (
@@ -9,29 +9,7 @@ const PrivacyPolicy = () => {
       <header className="em-privacy-navbar">
         <div className="em-privacy-container em-privacy-nav-inner">
           <Link to="/about-us" className="em-privacy-brand">
-            {/* <div className="em-privacy-logo-badge"> */}
-              {/* <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#ffffff"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <polyline points="9 12 11 14 15 10" />
-              </svg> */}
-                {/* <img
-                    src={speedyLogo}
-                    alt="Speedyy Logo"
-                    className="em-privacy-logo"
-                  /> */}
-            {/* </div> */}
-            <span className="em-privacy-brand-name">
-              <span className="em-privacy-brand-blue">Speedyy</span>
-            </span>
+            <img src={speedyyLogo} alt="Speedyy" className="em-privacy-logo" />
           </Link>
 
           <nav className="em-privacy-nav-links">
@@ -57,8 +35,8 @@ const PrivacyPolicy = () => {
           <h1 className="em-privacy-hero-title">Privacy Policy</h1>
           <p className="em-privacy-hero-subtitle">
             This Privacy Policy explains how Krishna Innovative Software Pvt.
-            Ltd. collects, uses, stores, and protects information on the
-            Speedyy store management platform.
+            Ltd. collects, uses, stores, and protects information on the Speedyy
+            store management platform.
           </p>
           <p className="em-privacy-updated">Last Updated: December 2026</p>
         </div>

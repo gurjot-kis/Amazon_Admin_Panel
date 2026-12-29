@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import speedyyLogo from "../assets/speedyy_logo.svg";
 import "../styles/AboutUs.css";
 
 const AboutUs = () => {
@@ -7,26 +8,9 @@ const AboutUs = () => {
       {/* Public Top Navigation */}
       <header className="em-about-navbar">
         <div className="em-about-container em-about-nav-inner">
-          <div className="em-about-brand">
-            {/* <div className="em-about-logo-badge"> */}
-              {/* <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#ffffff"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <polyline points="9 12 11 14 15 10" />
-              </svg> */}
-            {/* </div> */}
-            <span className="em-about-brand-name">
-              <span className="em-about-brand-blue">Speedyy</span>
-            </span>
-          </div>
+          <Link to="/about-us" className="em-about-brand">
+            <img src={speedyyLogo} alt="Speedyy" className="em-about-logo" />
+          </Link>
 
           <nav className="em-about-nav-links">
             <a href="#how-it-works" className="em-about-link">
@@ -52,10 +36,9 @@ const AboutUs = () => {
             Empowering Offline Stores to Scale Online
           </h1>
           <p className="em-about-hero-subtitle">
-            Speedyy is a subscription-based e-commerce store management
-            platform designed to help brick-and-mortar businesses transition
-            seamlessly into digital commerce with dedicated Admin and Vendor
-            dashboards.
+            Speedyy is a subscription-based e-commerce store management platform
+            designed to help brick-and-mortar businesses transition seamlessly
+            into digital commerce with dedicated Admin and Vendor dashboards.
           </p>
         </div>
       </section>

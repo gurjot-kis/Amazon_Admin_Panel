@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import speedyyLogo from "../assets/speedyy_logo.svg";
 import "../styles/TermsAndConditions.css";
 
 const TermsAndConditions = () => {
@@ -8,24 +9,7 @@ const TermsAndConditions = () => {
       <header className="em-terms-navbar">
         <div className="em-terms-container em-terms-nav-inner">
           <Link to="/about-us" className="em-terms-brand">
-            {/* <div className="em-terms-logo-badge"> */}
-              {/* <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#ffffff"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <polyline points="9 12 11 14 15 10" />
-              </svg> */}
-            {/* </div> */}
-            <span className="em-terms-brand-name">
-              <span className="em-terms-brand-blue">Speedyy</span>
-            </span>
+            <img src={speedyyLogo} alt="Speedyy" className="em-terms-logo" />
           </Link>
 
           <nav className="em-terms-nav-links">

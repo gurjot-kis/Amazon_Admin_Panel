@@ -11,6 +11,7 @@ import {
   LuImages,
 } from "react-icons/lu";
 
+import speedyyLogo from "../../assets/vendor_sidebar_logo.svg";
 import { getStoredUser, clearAuthSession } from "../../utils/auth";
 import { resolveMediaUrl } from "../../config/api";
 import { VENDOR_ROUTES, ROUTES } from "../../routes";
@@ -50,7 +51,6 @@ const NAV_ITEMS: NavItem[] = [
     activePaths: [VENDOR_ROUTES.profile],
     icon: <LuUserRound size={20} />,
   },
-
   {
     id: "Product",
     label: "Products",
@@ -58,7 +58,6 @@ const NAV_ITEMS: NavItem[] = [
     activePaths: [VENDOR_ROUTES.products],
     icon: <LuPackage size={20} />,
   },
-
   {
     id: "Stores",
     label: "Stores",
@@ -66,7 +65,6 @@ const NAV_ITEMS: NavItem[] = [
     activePaths: [VENDOR_ROUTES.stores],
     icon: <LuStore size={20} />,
   },
-
   {
     id: "Coupons",
     label: "Coupons",
@@ -74,7 +72,6 @@ const NAV_ITEMS: NavItem[] = [
     activePaths: [VENDOR_ROUTES.couponList],
     icon: <LuTicketPercent size={20} />,
   },
-
   {
     id: "Orders",
     label: "Orders",
@@ -82,7 +79,6 @@ const NAV_ITEMS: NavItem[] = [
     activePaths: [VENDOR_ROUTES.orders],
     icon: <LuPackage size={20} />,
   },
-
   {
     id: "Banners",
     label: "Banners",
@@ -90,14 +86,6 @@ const NAV_ITEMS: NavItem[] = [
     activePaths: [VENDOR_ROUTES.banners],
     icon: <LuImages size={20} />,
   },
-
-  // {
-  //   id: "Support",
-  //   label: "Support",
-  //   path: VENDOR_ROUTES.support,
-  //   activePaths: [VENDOR_ROUTES.support],
-  //   icon: <LuLifeBuoy size={20} />,
-  // },
 ];
 
 export default function VendorSidebar(): React.ReactElement {
@@ -136,7 +124,11 @@ export default function VendorSidebar(): React.ReactElement {
         {/* Brand / Close Header */}
         <div className="vendor-sidebar-brand-header">
           <div className="vendor-sidebar-brand-logo">
-            <span className="vendor-sidebar-brand-accent">Ever</span>Mart
+            <img
+              src={speedyyLogo}
+              alt="Speedyy"
+              className="vendor-sidebar-logo-img"
+            />
           </div>
           <button
             type="button"

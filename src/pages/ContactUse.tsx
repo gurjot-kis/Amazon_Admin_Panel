@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import speedyyLogo from "../assets/speedyy_logo.svg";
 import "../styles/ContactUs.css";
 
 const ContactUs = () => {
@@ -8,24 +9,7 @@ const ContactUs = () => {
       <header className="em-contact-navbar">
         <div className="em-contact-container em-contact-nav-inner">
           <Link to="/about-us" className="em-contact-brand">
-            {/* <div className="em-contact-logo-badge"> */}
-              {/* <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#ffffff"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <polyline points="9 12 11 14 15 10" />
-              </svg> */}
-            {/* </div> */}
-            <span className="em-contact-brand-name">
-              <span className="em-contact-brand-blue">Speedyy</span>
-            </span>
+            <img src={speedyyLogo} alt="Speedyy" className="em-contact-logo" />
           </Link>
 
           <nav className="em-contact-nav-links">

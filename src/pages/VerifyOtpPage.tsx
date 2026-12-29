@@ -7,8 +7,9 @@ import React, {
 } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { LuMail, LuShieldCheck, LuArrowLeft } from "react-icons/lu";
+import { LuMail, LuArrowLeft } from "react-icons/lu";
 
+import speedyyLogo from "../assets/speedyy_logo.svg";
 import { ROUTES } from "../routes";
 import { getStoredToken, getStoredUser } from "../utils/auth";
 import { getPostLoginRoute } from "../utils/roles";
@@ -178,14 +179,12 @@ export default function VerifyOtpPage(): React.ReactElement {
 
       <div className="verify-otp-card-container">
         <div className="verify-otp-card-header">
-          <div className="verify-otp-logo-badge">
-            <LuShieldCheck size={28} />
-          </div>
-
-          <h2 className="verify-otp-brand-title">
-            Verify <span>OTP</span>
-          </h2>
-
+          <img
+            src={speedyyLogo}
+            alt="Speedyy"
+            className="verify-otp-logo-img"
+          />
+          {/* <h2 className="verify-otp-brand-title">Verify OTP</h2> */}
           <p className="verify-otp-brand-subtitle">
             Enter the {OTP_LENGTH}-digit code sent to your email address.
           </p>

@@ -1,8 +1,9 @@
 import React, { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { LuMail, LuLock, LuEye, LuEyeOff, LuShieldCheck } from "react-icons/lu";
+import { LuMail, LuLock, LuEye, LuEyeOff } from "react-icons/lu";
 
+import speedyyLogo from "../assets/speedyy_logo.svg";
 import { ROUTES } from "../routes";
 import { getStoredToken, getStoredUser, setAuthSession } from "../utils/auth";
 import { getPostLoginRoute } from "../utils/roles";
@@ -118,15 +119,10 @@ export default function LoginPage(): React.ReactElement {
       <div className="login-card-container">
         {/* Header Branding */}
         <div className="login-card-header">
-          <div className="login-logo-badge">
-            <LuShieldCheck size={28} />
-          </div>
-          <h2 className="login-brand-title">
-            <span>Ever</span>Mart
-          </h2>
-          {/* <p className="login-brand-subtitle">
-            Enter your credentials to access the admin portal.
-          </p> */}
+          <img src={speedyyLogo} alt="Speedyy" className="login-logo-img" />
+          <p className="login-brand-subtitle">
+            Enter your credentials to sign in to your workspace.
+          </p>
         </div>
 
         {/* Login Form */}
@@ -205,9 +201,9 @@ export default function LoginPage(): React.ReactElement {
           </button>
         </form>
 
-        {/* <div className="login-card-footer">
+        <div className="login-card-footer">
           <span>Protected system • Authorized personnel only</span>
-        </div> */}
+        </div>
       </div>
     </div>
   );

@@ -1,14 +1,9 @@
 import React, { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import {
-  LuLock,
-  LuEye,
-  LuEyeOff,
-  LuShieldCheck,
-  LuArrowLeft,
-} from "react-icons/lu";
+import { LuLock, LuEye, LuEyeOff, LuArrowLeft } from "react-icons/lu";
 
+import speedyyLogo from "../assets/speedyy_logo.svg";
 import { ROUTES } from "../routes";
 import { getStoredToken, getStoredUser } from "../utils/auth";
 import { getPostLoginRoute } from "../utils/roles";
@@ -99,13 +94,11 @@ export default function ResetPasswordPage(): React.ReactElement {
 
       <div className="reset-password-card-container">
         <div className="reset-password-card-header">
-          <div className="reset-password-logo-badge">
-            <LuShieldCheck size={28} />
-          </div>
-
-          <h2 className="reset-password-brand-title">
-            Reset <span>Password</span>
-          </h2>
+          <img
+            src={speedyyLogo}
+            alt="Speedyy"
+            className="reset-password-logo-img"
+          />
 
           <p className="reset-password-brand-subtitle">
             Choose a strong new password to secure your account.

@@ -31,6 +31,7 @@ import { logout } from "../../features/auth/authSlice";
 import { baseApi } from "../../store/api/baseApi";
 import { useDispatch } from "react-redux";
 import { MdLayers, MdTune } from "react-icons/md";
+import speedyyLogo from "../../assets/admin_sidebar_logo.svg";
 
 interface NavSubItem {
   id: string;
@@ -236,7 +237,11 @@ export default function Sidebar(): React.ReactElement {
         {/* Brand / Close Header */}
         <div className="sidebar-brand-header">
           <div className="sidebar-brand-logo">
-            <span className="sidebar-brand-accent">Ever</span>Mart
+            <img
+              src={speedyyLogo}
+              alt="Speedyy"
+              className="vendor-sidebar-logo-img"
+            />{" "}
           </div>
           <button
             type="button"

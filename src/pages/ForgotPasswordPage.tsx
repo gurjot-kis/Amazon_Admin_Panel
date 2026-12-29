@@ -1,8 +1,9 @@
 import React, { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { LuMail, LuKeyRound, LuArrowLeft } from "react-icons/lu";
+import { LuMail, LuArrowLeft } from "react-icons/lu";
 
+import speedyyLogo from "../assets/speedyy_logo.svg";
 import { ROUTES } from "../routes";
 import { getStoredToken, getStoredUser } from "../utils/auth";
 import { getPostLoginRoute } from "../utils/roles";
@@ -64,14 +65,12 @@ export default function ForgotPasswordPage(): React.ReactElement {
 
       <div className="forgot-password-card-container">
         <div className="forgot-password-card-header">
-          <div className="forgot-password-logo-badge">
-            <LuKeyRound size={26} />
-          </div>
-
-          <h2 className="forgot-password-brand-title">
-            Forgot <span>Password</span>
-          </h2>
-
+          <img
+            src={speedyyLogo}
+            alt="Speedyy"
+            className="forgot-password-logo-img"
+          />
+          {/* <h2 className="forgot-password-brand-title">Forgot Password</h2> */}
           <p className="forgot-password-brand-subtitle">
             Enter your registered email address to receive a one-time
             verification code.

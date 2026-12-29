@@ -2,8 +2,8 @@
 
 .em-about-wrapper {
   min-height: 100vh;
-  background-color: #f4f7fb;
-  color: #1e293b;
+  background-color: #fff9f0;
+  color: #392217;
   font-family:
     "Inter",
     -apple-system,
@@ -23,11 +23,11 @@
   box-sizing: border-box;
 }
 
-/* Navbar */
+/* Navbar (Light #FFF9F0 so #392217 logo stays crisp) */
 .em-about-navbar {
-  background-color: #0b192c;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 16px 0;
+  background-color: #fff9f0;
+  border-bottom: 1px solid #f0e2d0;
+  padding: 12px 0;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -40,31 +40,19 @@
 }
 
 .em-about-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  flex-shrink: 0;
+  text-decoration: none;
 }
 
-.em-about-logo-badge {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background-color: #0066ff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.35);
-}
-
-.em-about-brand-name {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-}
-
-.em-about-brand-blue {
-  color: #3b82f6;
+.em-about-logo {
+  height: 40px;
+  width: auto;
+  max-width: none;
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
 }
 
 .em-about-nav-links {
@@ -74,7 +62,7 @@
 }
 
 .em-about-link {
-  color: #cbd5e1;
+  color: #392217;
   text-decoration: none;
   font-size: 0.925rem;
   font-weight: 500;
@@ -82,48 +70,32 @@
 }
 
 .em-about-link:hover {
-  color: #ffffff;
+  color: #6b412c;
 }
 
-.em-about-btn-primary {
-  background-color: #0066ff;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 600;
-  padding: 9px 20px;
-  border-radius: 8px;
-  transition:
-    background-color 0.2s ease,
-    transform 0.15s ease;
-}
-
-.em-about-btn-primary:hover {
-  background-color: #0052cc;
-  transform: translateY(-1px);
-}
-
-/* Hero Banner matching Login Page Gradient */
+/* Hero Banner */
 .em-about-hero {
-  background: radial-gradient(
-    circle at 20% 20%,
-    #15325b 0%,
-    #0b192c 65%,
-    #071120 100%
-  );
-  color: #ffffff;
+  background:
+    linear-gradient(rgba(235, 189, 138, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(235, 189, 138, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 20% 20%, #523222 0%, #392217 65%, #27160f 100%);
+  background-size:
+    56px 56px,
+    56px 56px,
+    100% 100%;
+  color: #fff9f0;
   padding: 76px 0 110px;
   text-align: center;
 }
 
 .em-about-pill {
   display: inline-block;
-  background-color: rgba(59, 130, 246, 0.16);
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  color: #93c5fd;
+  background-color: rgba(235, 189, 138, 0.14);
+  border: 1px solid rgba(235, 189, 138, 0.55);
+  color: #ebbd8a;
   font-size: 0.825rem;
   font-weight: 600;
-  padding: 6px 16px;
+  padding: 6px 18px;
   border-radius: 999px;
   margin-bottom: 20px;
 }
@@ -132,6 +104,7 @@
   font-size: 2.65rem;
   font-weight: 700;
   line-height: 1.2;
+  color: #ffffff;
   margin: 0 auto 18px;
   max-width: 760px;
   letter-spacing: -0.025em;
@@ -140,7 +113,7 @@
 .em-about-hero-subtitle {
   font-size: 1.1rem;
   line-height: 1.65;
-  color: #cbd5e1;
+  color: #f3e4d2;
   max-width: 680px;
   margin: 0 auto;
 }
@@ -159,8 +132,8 @@
   background-color: #ffffff;
   border-radius: 16px;
   padding: 40px;
-  box-shadow: 0 10px 30px rgba(11, 25, 44, 0.06);
-  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 30px rgba(57, 34, 23, 0.08);
+  border: 1px solid #f0e2d0;
 }
 
 .em-about-section-header {
@@ -171,14 +144,14 @@
 .em-about-section-header h2 {
   font-size: 1.65rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #392217;
   margin: 0 0 10px;
 }
 
 .em-about-section-header p {
   font-size: 1rem;
   line-height: 1.6;
-  color: #475569;
+  color: #5c4335;
   margin: 0;
 }
 
@@ -190,8 +163,8 @@
 }
 
 .em-about-feature-box {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: #fff9f0;
+  border: 1px solid #ebbd8a;
   border-radius: 12px;
   padding: 26px;
   transition:
@@ -200,16 +173,16 @@
 }
 
 .em-about-feature-box:hover {
-  border-color: #bfdbfe;
-  box-shadow: 0 6px 20px rgba(0, 102, 255, 0.06);
+  border-color: #d69c62;
+  box-shadow: 0 6px 20px rgba(57, 34, 23, 0.07);
 }
 
 .em-about-icon-box {
   width: 38px;
   height: 38px;
   border-radius: 8px;
-  background-color: #e0edff;
-  color: #0066ff;
+  background-color: #392217;
+  color: #ebbd8a;
   font-weight: 700;
   font-size: 0.9rem;
   display: flex;
@@ -221,14 +194,14 @@
 .em-about-feature-box h3 {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #0f172a;
+  color: #392217;
   margin: 0 0 10px;
 }
 
 .em-about-feature-box p {
   font-size: 0.94rem;
   line-height: 1.6;
-  color: #475569;
+  color: #5c4335;
   margin: 0;
 }
 
@@ -245,40 +218,43 @@
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #0066ff;
+  color: #8c583a;
   margin-bottom: 8px;
 }
 
 .em-about-company-info h2 {
   font-size: 1.65rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #392217;
   margin: 0 0 16px;
 }
 
 .em-about-company-info p {
   font-size: 0.98rem;
   line-height: 1.7;
-  color: #475569;
+  color: #5c4335;
   margin: 0 0 16px;
 }
 
 .em-about-text-link {
   display: inline-block;
   margin-top: 6px;
-  color: #0066ff;
+  color: #392217;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
 }
 
 .em-about-text-link:hover {
+  color: #6b412c;
   text-decoration: underline;
+  text-decoration-color: #ebbd8a;
+  text-underline-offset: 3px;
 }
 
 .em-about-values-panel {
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: #fff9f0;
+  border: 1px solid #f0e2d0;
   border-radius: 12px;
   padding: 28px;
 }
@@ -286,7 +262,7 @@
 .em-about-values-panel h3 {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #392217;
   margin: 0 0 16px;
 }
 
@@ -302,7 +278,7 @@
 .em-about-values-list li {
   font-size: 0.93rem;
   line-height: 1.55;
-  color: #475569;
+  color: #5c4335;
   padding-left: 18px;
   position: relative;
 }
@@ -315,11 +291,11 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: #0066ff;
+  background-color: #392217;
 }
 
 .em-about-values-list strong {
-  color: #0f172a;
+  color: #392217;
 }
 
 /* Compliance / Contact Card */
@@ -337,14 +313,14 @@
 .em-about-compliance-grid h3 {
   font-size: 1.35rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #392217;
   margin: 0 0 8px;
 }
 
 .em-about-muted {
   font-size: 0.95rem;
   line-height: 1.6;
-  color: #64748b;
+  color: #7c604f;
   margin: 0;
 }
 
@@ -358,10 +334,10 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  background-color: #f8fafc;
+  background-color: #fff9f0;
   padding: 14px 18px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #ebbd8a;
 }
 
 .em-about-detail-label {
@@ -369,28 +345,31 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #64748b;
+  color: #7c604f;
 }
 
 .em-about-detail-value {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #0f172a;
+  color: #392217;
 }
 
 .em-about-detail-value a {
-  color: #0066ff;
+  color: #392217;
   text-decoration: none;
 }
 
 .em-about-detail-value a:hover {
+  color: #6b412c;
   text-decoration: underline;
+  text-decoration-color: #ebbd8a;
+  text-underline-offset: 3px;
 }
 
 /* Footer */
 .em-about-footer {
   background-color: #ffffff;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #f0e2d0;
   padding: 24px 0;
 }
 
@@ -404,7 +383,7 @@
 
 .em-about-copyright {
   font-size: 0.88rem;
-  color: #64748b;
+  color: #7c604f;
   margin: 0;
 }
 
@@ -417,13 +396,13 @@
 
 .em-about-footer-links a {
   font-size: 0.88rem;
-  color: #475569;
+  color: #5c4335;
   text-decoration: none;
   font-weight: 500;
 }
 
 .em-about-footer-links a:hover {
-  color: #0066ff;
+  color: #392217;
 }
 
 /* Responsive Breakpoints */
