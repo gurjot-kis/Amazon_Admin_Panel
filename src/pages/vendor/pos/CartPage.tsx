@@ -286,7 +286,6 @@ const CartPage = () => {
         coupon_code: "",
         orderType: "pickup",
         pickupAt: formatPickupAt(new Date(Date.now() + 60 * 1000)),
-        statusType: "1",
       }).unwrap();
 
       await clearPosCart(storeId).unwrap();
