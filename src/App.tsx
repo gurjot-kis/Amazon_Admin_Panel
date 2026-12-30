@@ -55,6 +55,10 @@ import TermsAndConditions from "./pages/TermsAndConditions";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Pricing from "./pages/Pricing";
 import RefundPolicy from "./pages/RefundPolicy";
+import PosProductListing from "./pages/vendor/pos/ProductListing";
+import PosCartPage from "./pages/vendor/pos/CartPage";
+import PosCustomerList from "./pages/vendor/pos/CustomerList";
+import PosCustomerOrders from "./pages/vendor/pos/CustomerOrders";
 
 function App() {
   return (
@@ -124,6 +128,20 @@ function App() {
             <Route path={VENDOR_ROUTES.banners} element={<BannerList />} />
             <Route path={VENDOR_ROUTES.addBanner} element={<CreateBanner />} />
             <Route path={VENDOR_ROUTES.editBanner} element={<CreateBanner />} />
+
+            <Route
+              path={VENDOR_ROUTES.posProductListing}
+              element={<PosProductListing />}
+            />
+            <Route path={VENDOR_ROUTES.posCart} element={<PosCartPage />} />
+            <Route
+              path={VENDOR_ROUTES.posCustomers}
+              element={<PosCustomerList />}
+            />
+            <Route
+              path={VENDOR_ROUTES.posCustomerOrders}
+              element={<PosCustomerOrders />}
+            />
           </Route>
         </Route>
         <Route element={<AdminProtectedRoute />}>

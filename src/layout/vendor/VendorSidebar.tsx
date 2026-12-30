@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
   LuLayoutDashboard,
@@ -9,6 +9,11 @@ import {
   LuStore,
   LuTicketPercent,
   LuImages,
+  LuChevronDown,
+  LuShoppingCart,
+  LuList,
+  LuShoppingBag,
+  LuUsers,
 } from "react-icons/lu";
 
 import speedyyLogo from "../../assets/vendor_sidebar_logo.svg";
@@ -22,12 +27,21 @@ import { useLayout } from "../LayoutContext";
 import "../../styles/VendorSidebar.css";
 import { baseApi } from "../../store/api/baseApi";
 
-interface NavItem {
+interface NavSubItem {
   id: string;
   label: string;
   path: string;
   activePaths: string[];
+  icon?: React.ReactElement;
+}
+
+interface NavItem {
+  id: string;
+  label: string;
+  path?: string;
+  activePaths?: string[];
   icon: React.ReactElement;
+  children?: NavSubItem[];
 }
 
 interface StoredUser {
@@ -86,6 +100,43 @@ const NAV_ITEMS: NavItem[] = [
     activePaths: [VENDOR_ROUTES.banners],
     icon: <LuImages size={20} />,
   },
+
+  {
+    id: "POS",
+    label: "POS",
+    icon: <LuShoppingCart size={20} />,
+    children: [
+      {
+        id: "pos-product-listing",
+        label: "Product listing",
+        path: VENDOR_ROUTES.posProductListing,
+        activePaths: [VENDOR_ROUTES.posProductListing],
+        icon: <LuList size={18} />,
+      },
+      {
+        id: "pos-cart",
+        label: "Cart",
+        path: VENDOR_ROUTES.posCart,
+        activePaths: [VENDOR_ROUTES.posCart],
+        icon: <LuShoppingBag size={18} />,
+      },
+      {
+        id: "pos-customers",
+        label: "Customer list",
+        path: VENDOR_ROUTES.posCustomers,
+        activePaths: [VENDOR_ROUTES.posCustomers, "/vendor/pos/customers/"],
+        icon: <LuUsers size={18} />,
+      },
+    ],
+  },
+
+  // {
+  //   id: "Support",
+  //   label: "Support",
+  //   path: VENDOR_ROUTES.support,
+  //   activePaths: [VENDOR_ROUTES.support],
+  //   icon: <LuLifeBuoy size={20} />,
+  // },
 ];
 
 export default function VendorSidebar(): React.ReactElement {
@@ -94,6 +145,25 @@ export default function VendorSidebar(): React.ReactElement {
   const dispatch = useAppDispatch();
   const { pathname } = useLocation();
   const { isSidebarOpen, setIsSidebarOpen } = useLayout();
+
+  const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    NAV_ITEMS.forEach((item) => {
+      if (item.children) {
+        const isChildActive = item.children.some((child) =>
+          child.activePaths.some((p) => pathname.startsWith(p)),
+        );
+        if (isChildActive) {
+          setOpenMenus((prev) => ({ ...prev, [item.id]: true }));
+        }
+      }
+    });
+  }, [pathname]);
+
+  const toggleSubMenu = (menuId: string) => {
+    setOpenMenus((prev) => ({ ...prev, [menuId]: !prev[menuId] }));
+  };
 
   const handleNavClick = (path: string) => {
     navigate(path);
@@ -173,7 +243,62 @@ export default function VendorSidebar(): React.ReactElement {
           </span>
           <nav className="vendor-sidebar-nav-list">
             {NAV_ITEMS.map((item) => {
-              const isActive = item.activePaths.some((p) =>
+              if (item.children && item.children.length > 0) {
+                const isOpen = !!openMenus[item.id];
+                const isParentActive = item.children.some((child) =>
+                  child.activePaths.some((p) => pathname.startsWith(p)),
+                );
+
+                return (
+                  <div key={item.id} className="vendor-sidebar-dropdown-group">
+                    <button
+                      type="button"
+                      className={`vendor-sidebar-nav-item vendor-sidebar-parent-item ${
+                        isParentActive ? "vendor-sidebar-parent-active" : ""
+                      }`}
+                      onClick={() => toggleSubMenu(item.id)}
+                    >
+                      <span className="vendor-sidebar-nav-icon">{item.icon}</span>
+                      <span className="vendor-sidebar-nav-label">{item.label}</span>
+                      <LuChevronDown
+                        size={16}
+                        className={`vendor-sidebar-arrow-icon ${isOpen ? "vendor-sidebar-arrow-open" : ""}`}
+                      />
+                    </button>
+
+                    {isOpen && (
+                      <div className="vendor-sidebar-submenu-list">
+                        {item.children.map((child) => {
+                          const isChildActive = child.activePaths.some((p) =>
+                            pathname.startsWith(p),
+                          );
+                          return (
+                            <button
+                              key={child.id}
+                              type="button"
+                              className={`vendor-sidebar-submenu-item ${
+                                isChildActive
+                                  ? "vendor-sidebar-submenu-item-active"
+                                  : ""
+                              }`}
+                              onClick={() => handleNavClick(child.path)}
+                            >
+                              {child.icon && (
+                                <span className="vendor-sidebar-submenu-icon">
+                                  {child.icon}
+                                </span>
+                              )}
+                              <span>{child.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              const isActive = item.activePaths?.some((p) =>
                 pathname.startsWith(p),
               );
               return (
@@ -181,7 +306,7 @@ export default function VendorSidebar(): React.ReactElement {
                   key={item.id}
                   type="button"
                   className={`vendor-sidebar-nav-item ${isActive ? "vendor-sidebar-nav-item-active" : ""}`}
-                  onClick={() => handleNavClick(item.path)}
+                  onClick={() => item.path && handleNavClick(item.path)}
                 >
                   <span className="vendor-sidebar-nav-icon">{item.icon}</span>
                   <span className="vendor-sidebar-nav-label">{item.label}</span>

@@ -78,6 +78,8 @@ export const baseApi = createApi({
     "WalletSettings",
     "Banner",
     "Faq",
+    "PosCart",
+    "PosCustomer",
   ],
   endpoints: () => ({}),
 });
