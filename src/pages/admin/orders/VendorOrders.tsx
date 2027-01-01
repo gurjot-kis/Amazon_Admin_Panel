@@ -8,6 +8,7 @@ import {
   FiTruck,
   FiXCircle,
   FiArrowLeft,
+  FiCreditCard,
 } from "react-icons/fi";
 import { LuPhone, LuMapPin } from "react-icons/lu";
 
@@ -17,6 +18,11 @@ import { DataTable } from "../../../components/common/DataTable/DataTable";
 import type { DataTableColumn } from "../../../components/common/DataTable/DataTable.types";
 import { useHeader } from "../../../layout/LayoutContext";
 import { ROUTES } from "../../../routes";
+import {
+  DateFilter,
+  EMPTY_DATE_FILTER,
+  toDateParams,
+} from "../../../components/common/DateFilter";
 import "../../../styles/order/OrderList.css";
 
 const PAGE_LIMIT = 10;
@@ -70,6 +76,12 @@ const ORDER_STATUS_CONFIG: Partial<Record<OrderStatus, StatusConfig>> = {
     className: "ol-s--green",
     dot: "#16a34a",
     icon: FiCheckCircle,
+  },
+  credit: {
+    label: "Credit",
+    className: "ol-s--teal",
+    dot: "#0f766e",
+    icon: FiCreditCard,
   },
   cancelled: {
     label: "Cancelled",
@@ -144,6 +156,8 @@ const VendorOrders: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<OrderStatus | "all">("all");
   const [typeFilter, setTypeFilter] = useState<string>("all");
 
+  const [dateFilter, setDateFilter] = useState(EMPTY_DATE_FILTER);
+
   // Debounce search
   useEffect(() => {
     const t = setTimeout(() => {
@@ -162,6 +176,7 @@ const VendorOrders: React.FC = () => {
         search: search || undefined,
         status: statusFilter === "all" ? undefined : statusFilter,
         order_type: typeFilter === "all" ? undefined : typeFilter,
+        ...toDateParams(dateFilter),
       },
       { skip: !vendorId },
     );
@@ -386,6 +401,14 @@ const VendorOrders: React.FC = () => {
       >
         <FiArrowLeft size={16} /> Back to Orders
       </button>
+
+      <DateFilter
+        value={dateFilter}
+        onChange={(v) => {
+          setDateFilter(v);
+          setPage(1);
+        }}
+      />
 
       <DataTable
         statPills={[

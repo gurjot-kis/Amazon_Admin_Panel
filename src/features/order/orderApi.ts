@@ -14,7 +14,17 @@ import type {
 export const orderApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getAllOrders: builder.query<GetOrdersResponse, GetOrdersParams>({
-      query: ({ page, limit, status, search, store_id, order_type }) => {
+      query: ({
+        page,
+        limit,
+        status,
+        search,
+        store_id,
+        order_type,
+        date,
+        from_date,
+        to_date,
+      }) => {
         const params = new URLSearchParams();
         if (page !== undefined) params.set("page", String(page));
         if (limit !== undefined) params.set("limit", String(limit));
@@ -22,6 +32,9 @@ export const orderApi = baseApi.injectEndpoints({
         if (search) params.set("search", search);
         if (store_id) params.set("store_id", store_id);
         if (order_type) params.set("order_type", order_type);
+        if (date) params.set("date", date);
+        if (from_date) params.set("from_date", from_date);
+        if (to_date) params.set("to_date", to_date);
 
         const qs = params.toString();
         return {
@@ -99,6 +112,9 @@ export const orderApi = baseApi.injectEndpoints({
         search,
         page,
         limit,
+        date,
+        from_date,
+        to_date,
       }) => ({
         url: `/admin/order/vendor/${vendor_id}`,
         params: {
@@ -108,6 +124,9 @@ export const orderApi = baseApi.injectEndpoints({
           ...(search ? { search } : {}),
           ...(page ? { page } : {}),
           ...(limit ? { limit } : {}),
+          ...(date ? { date } : {}),
+          ...(from_date ? { from_date } : {}),
+          ...(to_date ? { to_date } : {}),
         },
       }),
       extraOptions: { requiresAuth: true },

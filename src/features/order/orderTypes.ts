@@ -6,6 +6,7 @@ export type OrderStatus =
   | "packed"
   | "shipped"
   | "delivered"
+  | "credit"
   | "cancelled";
 
 export type PaymentMethod = "COD" | "ONLINE" | "WALLET" | "PAY_AT_STORE";
@@ -53,7 +54,7 @@ export interface OrderPagination {
 }
 
 // Get orders API params with search and store_id
-export interface GetOrdersParams {
+export interface GetOrdersParams extends DateQueryParams {
   page?: number;
   limit?: number;
   status?: OrderStatus;
@@ -275,14 +276,14 @@ export interface AdminOrdersVendor {
   image: string;
 }
 
-export interface GetAdminVendorOrdersParams {
+export interface GetAdminVendorOrdersParams extends DateQueryParams {
   vendor_id: string;
   page?: number;
   limit?: number;
   status?: OrderStatus;
   search?: string;
   store_id?: string;
-  order_type? :string
+  order_type?: string;
 }
 
 export interface GetAdminVendorOrdersResponse {
@@ -294,4 +295,10 @@ export interface GetAdminVendorOrdersResponse {
     orders: Order[];
     pagination: OrderPagination;
   };
+}
+
+export interface DateQueryParams {
+  date?: string; // dd-mm-yyyy
+  from_date?: string;
+  to_date?: string;
 }

@@ -9,6 +9,7 @@ import {
   FiPackage,
   FiTruck,
   FiXCircle,
+  FiCreditCard,
 } from "react-icons/fi";
 import { LuPhone, LuMapPin } from "react-icons/lu";
 
@@ -23,6 +24,11 @@ import { DataTable } from "../../../components/common/DataTable/DataTable";
 import type { DataTableColumn } from "../../../components/common/DataTable/DataTable.types";
 import { ConfirmationModal } from "../../../components/common/ConfirmationModal";
 import { useHeader } from "../../../layout/LayoutContext";
+import {
+  DateFilter,
+  EMPTY_DATE_FILTER,
+  toDateParams,
+} from "../../../components/common/DateFilter";
 import "../../../styles/order/OrderList.css";
 
 const PAGE_LIMIT = 10;
@@ -81,6 +87,12 @@ const ORDER_STATUS_CONFIG: Partial<Record<OrderStatus, StatusConfig>> = {
     className: "ol-s--green",
     dot: "#16a34a",
     icon: FiCheckCircle,
+  },
+  credit: {
+    label: "Credit",
+    className: "ol-s--teal",
+    dot: "#0f766e",
+    icon: FiCreditCard,
   },
   cancelled: {
     label: "Cancelled",
@@ -280,6 +292,7 @@ const OrderList: React.FC = () => {
   const [pendingCancelOrderId, setPendingCancelOrderId] = useState<
     string | null
   >(null);
+  const [dateFilter, setDateFilter] = useState(EMPTY_DATE_FILTER);
 
   useEffect(() => {
     setHeaderConfig({
@@ -308,6 +321,7 @@ const OrderList: React.FC = () => {
       status: statusFilter === "all" ? undefined : statusFilter,
       store_id: storeFilter === "all" ? undefined : storeFilter,
       order_type: typeFilter === "all" ? undefined : typeFilter,
+      ...toDateParams(dateFilter),
     });
 
   const [markOrderPaid] = useMarkOrderPaidMutation();
@@ -544,6 +558,13 @@ const OrderList: React.FC = () => {
 
   return (
     <div className="ol-page">
+      <DateFilter
+        value={dateFilter}
+        onChange={(v) => {
+          setDateFilter(v);
+          setPage(1);
+        }}
+      />
       <DataTable
         statPills={[
           {
